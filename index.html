@@ -1105,6 +1105,25 @@
   .step p{font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.85}
 
   /* ---------- FAQ ---------- */
+
+  /* ── Reviews (IBJ) ──────────────────────────────────── */
+  .reviews{background:var(--bg-soft);padding:var(--pad-section) 0 var(--pad-section-lg)}
+  .reviews-summary{text-align:center;margin-top:22px}
+  .reviews-stars{color:var(--gold);font-size:22px;letter-spacing:.18em;line-height:1}
+  .reviews-score{font-family:var(--serif);font-size:17px;color:var(--ink);margin-top:10px;letter-spacing:.04em}
+  .reviews-score strong{font-size:24px;color:var(--accent)}
+  .reviews-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.8}
+  .review-cards{margin:34px 22px 0;display:flex;flex-direction:column;gap:14px}
+  .review-card{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:22px;box-shadow:var(--shadow-sm)}
+  .review-card .stars{color:var(--gold);font-size:15px;letter-spacing:.14em;line-height:1}
+  .review-card blockquote{margin:14px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.95}
+  .review-card figcaption{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .review-card .rname{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.04em}
+  .review-card .rmeta{font-size:11.5px;color:var(--muted)}
+  .reviews-more{text-align:center;margin-top:28px}
+  .reviews-more a{display:inline-block;font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--accent-soft);border-radius:999px;padding:11px 26px;background:var(--white);letter-spacing:.04em}
+  @media (min-width:560px){.review-cards{margin-left:28px;margin-right:28px}}
+
   .faq{background:var(--cream);padding:var(--pad-section) 0 var(--pad-section-lg)}
   .faqs{margin:36px 22px 0;display:flex;flex-direction:column;gap:12px}
   .faq-item{background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden}
@@ -1568,6 +1587,48 @@
     </div>
 
     <p class="signed">―― 代表カウンセラー 西川</p>
+  </section>
+
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="reviews" data-screen-label="03b Reviews">
+    <div class="wrap">
+      <div class="eyebrow">Reviews</div>
+      <h2 class="section-title reveal">ご相談者さまの声<small>REVIEWS ON IBJ</small></h2>
+      <div class="reviews-summary reveal">
+        <div class="reviews-stars" aria-hidden="true">★★★★★</div>
+        <p class="reviews-score">IBJクチコミ平均 <strong>5.0</strong>（6件）</p>
+        <p class="reviews-note">日本結婚相談所連盟（IBJ）掲載ページに寄せられたクチコミです。</p>
+      </div>
+    </div>
+    <div class="review-cards">
+      <figure class="review-card reveal">
+        <div class="stars" aria-label="星5つ">★★★★★</div>
+        <blockquote>代表は男性で、私と同世代で若めのカウンセラーでした。ボディメイク相談もできて婚活相談もできるので、一石二鳥で嬉しい。私にはない視点からのアドバイスが具体的で実践しやすいと思いました。</blockquote>
+        <figcaption><span class="rname">倉田凱令</span><span class="rmeta">IBJクチコミ・5ヵ月前</span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <div class="stars" aria-label="星5つ">★★★★★</div>
+        <blockquote>無料相談しました。実際に相談所の利用画面を見させてもらえたのが良かったです！年も近いので、話しやすかったです！</blockquote>
+        <figcaption><span class="rname">k u</span><span class="rmeta">IBJクチコミ・6ヵ月前</span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <div class="stars" aria-label="星5つ">★★★★★</div>
+        <blockquote>30代に入り結婚を意識するようになったものの、仕事や趣味を優先してきたこともあり、なかなか婚活に踏み出せずにいました。無料相談では、自分の考えや理想の結婚生活について丁寧に話を聞いていただき、漠然としていた将来像が少し整理できた気がします。代表の方とは趣味や旅行の話でも共通点があり、とても話しやすかったです。無理に入会を勧められることもなく、自分に合った婚活の進め方を一緒に考えていただけたので、婚活に対する不安がかなり軽くなりました。</blockquote>
+        <figcaption><span class="rname">小谷浩平</span><span class="rmeta">IBJクチコミ・6ヵ月前</span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <div class="stars" aria-label="星5つ">★★★★★</div>
+        <blockquote>体形にコンプレックスがあり、婚活を始めるべきか迷っていました。相談では婚活の進め方だけでなく、ボディメイクについても経験を交えながらアドバイスしていただけたのが印象的でした！無理に活動を勧めるのではなく、自分のペースに合わせて一緒に考えてくださったので安心感がありました。婚活も体づくりも頑張ろうと思える時間でした！</blockquote>
+        <figcaption><span class="rname">武田岳</span><span class="rmeta">IBJクチコミ・6ヵ月前</span></figcaption>
+      </figure>
+      <figure class="review-card reveal">
+        <div class="stars" aria-label="星5つ">★★★★★</div>
+        <blockquote>IT企業でSEをしていますが、仕事中心の生活でなかなか出会いがなく、無料相談を受けました。代表の方もIT業界での経験があるため、仕事の状況や考え方をすぐ理解してもらえたのが良かったです。婚活についても感覚論ではなく分かりやすく整理して説明していただき、自分に合った進め方が見えてきました。気軽に相談できる雰囲気で、とても有意義な時間でした。</blockquote>
+        <figcaption><span class="rname">らっきょさん</span><span class="rmeta">IBJクチコミ・6ヵ月前</span></figcaption>
+      </figure>
+    </div>
+    <p class="reviews-more reveal"><a href="https://www.ibjapan.com/area/tokyo/45646/" target="_blank" rel="noopener">IBJ掲載ページでクチコミを見る</a></p>
   </section>
 
   <!-- PRICING -->
