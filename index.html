@@ -253,7 +253,7 @@
       "name": "20代でも入会できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。EN BLOOM SUNは20代〜30代前半の方を対象とした結婚相談所です。30代同世代の代表カウンセラーが、全国オンラインで伴走します。"
+        "text": "はい。対象は20代〜30代前半です。"
       }
     },
     {
@@ -261,7 +261,7 @@
       "name": "結婚相談所の総額はいくらかかりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "入会金／登録料99,000円（税込）を含め、Standardプラン（月額11,000円）で3か月132,000円、6か月165,000円、12か月231,000円が目安です。お見合い料・活動サポート費は0円で、成婚時は別途成婚料220,000円がかかります。"
+        "text": "Standardで3か月132,000円、6か月165,000円、12か月231,000円（入会金込み・税込）。成婚時は別途220,000円です。"
       }
     },
     {
@@ -269,7 +269,7 @@
       "name": "大井町で対面相談できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。EN BLOOM SUNは東京都品川区大井（大井町エリア）を拠点とし、対面相談も可能です。品川区・戸越・西大井周辺の方も含め、全国オンライン相談にも対応しています。"
+        "text": "はい。品川区大井を拠点に対面相談が可能です。全国オンラインにも対応しています。"
       }
     },
     {
@@ -277,7 +277,7 @@
       "name": "マッチングアプリと結婚相談所は何が違いますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "結婚相談所はIBJの会員データベースを使い、独身証明などを確認した相手とお見合いを組みます。EN BLOOM SUNでは代表がプロフィール添削からお見合い後のフォローまで伴走するため、マッチングアプリで疲れた方の立て直しにも向いています。"
+        "text": "独身証明などを確認した相手とお見合いを組み、代表が伴走します。アプリ婚活に疲れた方にも向いています。"
       }
     },
     {
@@ -285,7 +285,7 @@
       "name": "自己分析シートとは何ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "初回60分無料カウンセリングで、対話を通してあなたの魅力や結婚の軸を可視化してお渡しするシートです。参加者全員に進呈し、入会しなくても婚活の方向性整理に使えます。"
+        "text": "魅力や結婚の軸を可視化したシートです。初回60分無料カウンセリングで全員に進呈します。"
       }
     },
     {
@@ -1174,7 +1174,14 @@
   .reviews-score{font-family:var(--serif);font-size:17px;color:var(--ink);margin-top:10px;letter-spacing:.04em}
   .reviews-score strong{font-size:24px;color:var(--accent)}
   .reviews-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.8}
-  .review-cards{margin:34px 22px 0;display:flex;flex-direction:column;gap:14px}
+  .review-carousel{position:relative;margin-top:34px}
+  .review-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 22px 14px;scrollbar-width:none}
+  .review-cards::-webkit-scrollbar{display:none}
+  .review-card{flex:0 0 85%;max-width:420px;scroll-snap-align:center;display:flex;flex-direction:column}
+  .review-card blockquote{flex:1}
+  .review-nav{display:flex;justify-content:center;gap:10px;margin-top:6px}
+  .review-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--accent-soft);background:var(--white);color:var(--accent);font-size:18px;cursor:pointer;line-height:1}
+  @media (min-width:560px){.review-card{flex-basis:60%}}
   .review-card{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:22px;box-shadow:var(--shadow-sm)}
   .review-card .stars{color:var(--gold);font-size:15px;letter-spacing:.14em;line-height:1}
   .review-card blockquote{margin:14px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.95}
@@ -1183,7 +1190,6 @@
   .review-card .rmeta{font-size:11.5px;color:var(--muted)}
   .reviews-more{text-align:center;margin-top:28px}
   .reviews-more a{display:inline-block;font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--accent-soft);border-radius:999px;padding:11px 26px;background:var(--white);letter-spacing:.04em}
-  @media (min-width:560px){.review-cards{margin-left:28px;margin-right:28px}}
 
   .faq{background:var(--cream);padding:var(--pad-section) 0 var(--pad-section-lg)}
   .faqs{margin:36px 22px 0;display:flex;flex-direction:column;gap:12px}
@@ -1509,8 +1515,8 @@
   <section id="summary" class="answer-hub" aria-labelledby="summary-title" data-screen-label="01b Summary">
     <div class="wrap">
       <div class="eyebrow">About</div>
-      <h2 class="section-title reveal" id="summary-title">品川区大井の結婚相談所 EN BLOOM SUNの特徴<small>QUICK ANSWER</small></h2>
-      <p class="lead reveal" data-delay="1"><strong>EN BLOOM SUN</strong>は、東京・品川区大井（大井町エリア）のIBJ正規加盟結婚相談所で、20代〜30代前半を対象に全国オンライン対応、月額5,500円〜、初回60分無料カウンセリングで自己分析シートを全員に進呈します。</p>
+      <h2 class="section-title reveal" id="summary-title">EN BLOOM SUNの特徴<small>QUICK ANSWER</small></h2>
+      <p class="lead reveal" data-delay="1">東京・品川区大井のIBJ正規加盟店。20代〜30代前半の婚活を全国オンラインで支援します。</p>
     </div>
     <div class="fact-grid reveal reveal-scale" aria-label="EN BLOOM SUNの基本情報">
       <dl>
@@ -1530,7 +1536,7 @@
         <dd>月額5,500円〜22,000円（税込）</dd>
       </dl>
     </div>
-    <p class="answer-note">品川区・大井町・戸越・西大井周辺での対面相談も可能です。無料カウンセリングでは、対話を通してあなたの魅力や結婚の軸を可視化した「自己分析シート」をお渡しします。入会しなくても、婚活の方向性整理に使えます。無料相談・入会相談は公式LINEから受け付けています。無理な勧誘はありません。</p>
+    <p class="answer-note">大井町・戸越・西大井周辺は対面相談も可能。初回60分無料＋自己分析シート進呈。相談は公式LINEから。</p>
   </section>
 
   <!-- PROBLEM -->
@@ -1662,7 +1668,8 @@
         <p class="reviews-note">日本結婚相談所連盟（IBJ）掲載ページに寄せられたクチコミです。</p>
       </div>
     </div>
-    <div class="review-cards">
+    <div class="review-carousel">
+    <div class="review-cards" id="reviewCards">
       <figure class="review-card reveal">
         <div class="stars" aria-label="星5つ">★★★★★</div>
         <blockquote>代表は男性で、私と同世代で若めのカウンセラーでした。ボディメイク相談もできて婚活相談もできるので、一石二鳥で嬉しい。私にはない視点からのアドバイスが具体的で実践しやすいと思いました。</blockquote>
@@ -1689,6 +1696,8 @@
         <figcaption><span class="rname">らっきょさん</span><span class="rmeta">IBJクチコミ・6ヵ月前</span></figcaption>
       </figure>
     </div>
+    <div class="review-nav"><button type="button" aria-label="前のクチコミ" onclick="document.getElementById('reviewCards').scrollBy({left:-360,behavior:'smooth'})">‹</button><button type="button" aria-label="次のクチコミ" onclick="document.getElementById('reviewCards').scrollBy({left:360,behavior:'smooth'})">›</button></div>
+    </div>
     <p class="reviews-more reveal"><a href="https://www.ibjapan.com/area/tokyo/45646/" target="_blank" rel="noopener">IBJ掲載ページでクチコミを見る</a></p>
   </section>
 
@@ -1696,7 +1705,7 @@
   <section id="pricing" class="pricing" data-screen-label="04 Pricing">
     <div class="wrap">
       <div class="eyebrow">Plan</div>
-      <h2 class="section-title reveal">結婚相談所の料金プラン（月額5,500円〜）<small>SIMPLE PRICING</small></h2>
+      <h2 class="section-title reveal">料金プラン<small>SIMPLE PRICING</small></h2>
     </div>
     <div class="price-table-wrap reveal reveal-scale">
       <table class="price-table">
@@ -1801,7 +1810,7 @@
     <p class="price-note">※表示価格はすべて税込です。<br>初回カウンセリング（60分）は無料でご利用いただけます。</p>
     <div class="total-cost reveal">
       <h3>活動期間ごとの総額の目安</h3>
-      <p class="tc-lead">入会金・登録料99,000円を含めた、結婚相談所の費用総額です。</p>
+      <p class="tc-lead">入会金・登録料99,000円込み（税込）</p>
       <table>
         <caption class="sr-only">活動期間ごとの総額シミュレーション（入会金・登録料込み）</caption>
         <thead><tr><th scope="col">プラン</th><th scope="col">3か月</th><th scope="col">6か月</th><th scope="col">12か月</th></tr></thead>
@@ -1811,7 +1820,7 @@
           <tr><th scope="row">Premium（月額22,000円）</th><td>165,000円</td><td>231,000円</td><td>363,000円</td></tr>
         </tbody>
       </table>
-      <p class="tc-note">※表示価格はすべて税込です。お見合い料・活動サポート費は0円です。<br>※成婚された場合は、別途成婚料220,000円がかかります。例：Standardで6か月活動して成婚された場合、165,000円＋220,000円＝385,000円です。<br>まずは初回60分無料カウンセリングで、自己分析シートを受け取ってください。</p>
+      <p class="tc-note">※お見合い料・活動サポート費0円。成婚時は別途220,000円（例：Standard 6か月成婚で385,000円）。</p>
     </div>
   </section>
 
@@ -1871,7 +1880,7 @@
   <section id="faq" class="faq" data-screen-label="06 FAQ">
     <div class="wrap">
       <div class="eyebrow">FAQ</div>
-      <h2 class="section-title reveal">結婚相談所のよくあるご質問<small>FREQUENTLY ASKED</small></h2>
+      <h2 class="section-title reveal">よくあるご質問<small>FREQUENTLY ASKED</small></h2>
     </div>
     <div class="faqs">
       <div class="faq-item open">
@@ -1904,23 +1913,23 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a12">20代でも入会できますか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a12" role="region">はい。EN BLOOM SUNは<strong>20代〜30代前半</strong>の方を対象とした結婚相談所です。30代同世代の代表カウンセラーが、全国オンラインで伴走します。</div>
+        <div class="faq-a" id="faq-a12" role="region">はい。対象は<strong>20代〜30代前半</strong>です。</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a13">結婚相談所の総額はいくらかかりますか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a13" role="region">入会金／登録料99,000円（税込）を含め、Standardプラン（月額11,000円）で<strong>3か月132,000円、6か月165,000円、12か月231,000円</strong>が目安です。お見合い料・活動サポート費は0円で、成婚時は別途成婚料220,000円がかかります。</div>
+        <div class="faq-a" id="faq-a13" role="region">Standardで<strong>3か月132,000円、6か月165,000円、12か月231,000円</strong>（入会金込み・税込）。成婚時は別途220,000円です。</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a14">大井町で対面相談できますか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a14" role="region">はい。EN BLOOM SUNは<strong>東京都品川区大井（大井町エリア）</strong>を拠点とし、対面相談も可能です。品川区・戸越・西大井周辺の方も含め、全国オンライン相談にも対応しています。</div>
+        <div class="faq-a" id="faq-a14" role="region">はい。<strong>品川区大井</strong>を拠点に対面相談が可能です。全国オンラインにも対応しています。</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a15">マッチングアプリと結婚相談所は何が違いますか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a15" role="region">結婚相談所はIBJの会員データベースを使い、独身証明などを確認した相手とお見合いを組みます。EN BLOOM SUNでは代表がプロフィール添削からお見合い後のフォローまで伴走するため、<strong>マッチングアプリで疲れた方</strong>の立て直しにも向いています。</div>
+        <div class="faq-a" id="faq-a15" role="region">独身証明などを確認した相手とお見合いを組み、代表が伴走します。<strong>アプリ婚活に疲れた方</strong>にも向いています。</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a16">自己分析シートとは何ですか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a16" role="region">初回60分無料カウンセリングで、対話を通してあなたの魅力や結婚の軸を可視化してお渡しするシートです。<strong>参加者全員に進呈</strong>し、入会しなくても婚活の方向性整理に使えます。</div>
+        <div class="faq-a" id="faq-a16" role="region">魅力や結婚の軸を可視化したシートです。初回60分無料カウンセリングで<strong>全員に進呈</strong>します。</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a7">無料相談や入会のお申し込みはどこからできますか？<span class="chev" aria-hidden="true"></span></button>
