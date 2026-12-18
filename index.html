@@ -1442,6 +1442,70 @@
   .reveal{transform:none;transition:opacity .5s ease}
   .reveal-left,.reveal-right,.reveal-scale{transform:none}
 
+  /* v3: Material Design 3参考（色はv2の緑系をカラーロールに割り当て、色自体は変更しない） */
+  :root{
+    --md-primary:var(--accent); --md-on-primary:#fff;
+    --md-primary-container:var(--surface-featured); --md-on-primary-container:var(--cta-dark);
+    --md-secondary:var(--gold); --md-secondary-container:var(--bg-soft); --md-on-secondary-container:var(--ink-2);
+    --md-surface:var(--cream); --md-surface-container-lowest:var(--white);
+    --md-surface-container-low:var(--bg-soft); --md-surface-container:var(--bg);
+    --md-surface-container-high:var(--surface-featured);
+    --md-on-surface:var(--ink); --md-on-surface-variant:var(--ink-2);
+    --md-outline:var(--leaf); --md-outline-variant:var(--line);
+    --md-inverse-surface:var(--footer-bg); --md-inverse-on-surface:var(--footer-text);
+    --md-shape-xs:4px; --md-shape-sm:8px; --md-shape-md:12px;
+    --md-shape-lg:16px; --md-shape-xl:28px; --md-shape-full:999px;
+  }
+  /* タイポグラフィ階層（見出し／タイトル／本文／ラベル） */
+  .section-title{font-size:28px;line-height:1.45;font-weight:700;color:var(--md-on-surface)}
+  .problem-card h3,.foryou-card h3,.step h3{font-size:18px;line-height:1.55;font-weight:700}
+  .fv .lead,.answer-hub .lead,.problem .lead,.pricing .lead{font-size:16px;line-height:1.85;color:var(--md-on-surface-variant)}
+  .eyebrow,.fv h1 .fv-location{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--md-primary)}
+  .fact-grid dt,.profile-table dt{font-size:14px;font-weight:700;color:var(--md-primary)}
+  /* サーフェスとトーナルエレベーション（影ではなく面の色で階層を表す） */
+  .page{background:var(--md-surface)}
+  .fv,.rail{background:var(--md-surface-container-low)}
+  .header{background:var(--md-surface);box-shadow:none;border-bottom:1px solid var(--md-outline-variant)}
+  .sticky-bottom{background:var(--md-surface-container);border-top:1px solid var(--md-outline-variant);box-shadow:none}
+  footer{background:var(--md-inverse-surface);color:var(--md-inverse-on-surface)}
+  /* ボタンはピル型、状態はステートレイヤーで表す */
+  .cta-dark,.line-btn,.sticky-btn,.rail-left .pill,.rail-right .rail-cta,.line-cta,.price-cta-row a{border-radius:var(--md-shape-full);box-shadow:none!important}
+  .cta-dark:hover,.line-btn:hover,.sticky-btn:hover,.rail-left .pill:hover,.rail-right .rail-cta:hover,.line-cta:hover{box-shadow:inset 0 0 0 999px rgba(255,255,255,.08)!important;text-decoration:none}
+  .cta-dark:active,.line-btn:active,.sticky-btn:active,.rail-left .pill:active,.rail-right .rail-cta:active,.line-cta:active{box-shadow:inset 0 0 0 999px rgba(255,255,255,.12)!important}
+  .reviews-more a{border-radius:var(--md-shape-full);border:1px solid var(--md-outline);background:transparent;color:var(--md-primary);font-weight:700;min-height:48px;display:inline-flex;align-items:center}
+  .reviews-more a:hover{background:var(--md-secondary-container);text-decoration:none}
+  .review-nav button{width:48px;height:48px;border-radius:var(--md-shape-full);border:1px solid var(--md-outline-variant);background:var(--md-surface);color:var(--md-primary)}
+  .review-nav button:hover{background:var(--md-secondary-container)}
+  .menu-btn{border-radius:var(--md-shape-full);background:var(--md-secondary-container)}
+  /* カードは12px角丸のfilled／outlined、影なし */
+  .fact-grid dl,.foryou-target,.profile-table,.price-table-wrap,.total-cost,.review-card,.faq-item,.counselor-name-card,.line-card,.rail-card{border-radius:var(--md-shape-md);border-color:var(--md-outline-variant);box-shadow:none}
+  .fact-grid dl,.review-card{background:var(--md-surface-container-lowest)}
+  .faq-item{background:var(--md-surface-container-low)}
+  .foryou-target{background:var(--md-primary-container);color:var(--md-on-primary-container);border:0}
+  .foryou-target .lbl{color:var(--md-primary);font-weight:700}
+  .price-table thead th.featured{background:var(--md-primary-container)}
+  .price-cta-row a.featured-cta{background:var(--md-primary);color:var(--md-on-primary)}
+  .fv-photo,.counselor-photo{border-radius:var(--md-shape-lg);box-shadow:none}
+  .fv-photo img,.counselor-photo img{border-radius:var(--md-shape-lg)}
+  /* チップ */
+  .perk,.ibj-badge{border-radius:var(--md-shape-full);background:var(--md-secondary-container);border:1px solid var(--md-outline-variant);color:var(--md-on-secondary-container)}
+  .perk{padding:8px 14px}
+  /* リストとナビゲーション（選択中はprimary-containerのピル） */
+  .problem-list,.foryou-list{border-top-color:var(--md-outline-variant)}
+  .problem-card,.foryou-card{border-bottom-color:var(--md-outline-variant)}
+  .rail-nav a,.menu-nav a{border-radius:var(--md-shape-full);min-height:48px}
+  .rail-nav a:hover,.menu-nav a:hover,.menu-nav a:active{background:var(--md-secondary-container);color:var(--md-on-surface)}
+  .rail-nav a.is-active{background:var(--md-primary-container);color:var(--md-on-primary-container);box-shadow:none}
+  .rail-nav a.is-active::before{display:none}
+  .rail-nav .nm,.menu-nav .nm{background:var(--md-surface);border-color:var(--md-outline-variant);color:var(--md-primary);font-weight:700}
+  .rail-nav a.is-active .nm{background:var(--md-primary);color:var(--md-on-primary);border-color:var(--md-primary)}
+  .step .badge{background:var(--md-primary-container);color:var(--md-on-primary-container);border:1px solid var(--md-outline-variant);box-shadow:none}
+  /* ドロワーとモーダルは大きな角丸 */
+  .menu-drawer{background:var(--md-surface-container-low);border-radius:var(--md-shape-xl) 0 0 var(--md-shape-xl);box-shadow:none}
+  .pod-modal-card{background:var(--md-surface-container-low);border-radius:var(--md-shape-xl) var(--md-shape-xl) 0 0;box-shadow:none}
+  .pod-row{border-radius:var(--md-shape-md)}
+  .pod-row:hover{background:var(--md-secondary-container);box-shadow:none;transform:none}
+
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
