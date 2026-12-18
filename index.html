@@ -21,7 +21,7 @@
 <meta name="geo.placename" content="東京都品川区大井" />
 <link rel="canonical" href="https://enbloomsun.com/" />
 <link rel="alternate" type="text/plain" href="https://enbloomsun.com/llms.txt" title="LLM-readable summary for EN BLOOM SUN" />
-<meta name="theme-color" content="#0017c1" />
+<meta name="theme-color" content="#F5E6DC" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
@@ -303,7 +303,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/fv-couple.webp" type="image/webp" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@900&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg: #F5E6DC;
@@ -1373,14 +1373,14 @@
   }
 
 
-  /* ===== v3: デジタル庁デザインシステム参考 ===== */
+  /* ===== v3: デジタル庁デザインシステム参考（配色はv2寄り） ===== */
   :root, :root[data-mood], :root[data-voice], :root[data-rhythm]{
-    --bg:#ffffff; --bg-soft:#f2f2f2; --cream:#f7f7f7;
-    --ink:#1a1a1a; --ink-2:#333333; --muted:#595959;
-    --line:#949494; --line-2:#d9d9d9;
-    --accent:#0017c1; --accent-soft:#d9e2f5; --gold:#00118f; --leaf:#c7d2e8;
-    --white:#ffffff; --surface-featured:#eef2fb; --surface-featured-soft:#f7f9fd;
-    --cta-dark:#00118f; --footer-bg:#1a1a1a; --footer-text:#ffffff;
+    --bg:#F5E6DC; --bg-soft:#F9ECE3; --cream:#FBF6F1;
+    --ink:#2A2724; --ink-2:#4A413B; --muted:#6B5D54;
+    --line:#C9AE9B; --line-2:#EADBCD;
+    --accent:#A34E24; --accent-soft:#F2B68F; --gold:#7A581C; --leaf:#B7A48F;
+    --white:#ffffff; --surface-featured:#FFF1E3; --surface-featured-soft:#FFF8F1;
+    --cta-dark:#3A2A20; --footer-bg:#3A2A20; --footer-text:#E8D9CC;
     --shadow-sm:none; --shadow-md:none;
     --serif:"Noto Sans JP",-apple-system,system-ui,sans-serif;
     --sans:"Noto Sans JP",-apple-system,system-ui,sans-serif;
@@ -1389,30 +1389,31 @@
     --pad-section:64px; --pad-section-lg:80px; --body-scale:1;
   }
   html,body{font-size:17px;line-height:1.7;letter-spacing:0}
-  body{background:#fff}
-  .stage{background:#fff}
-  .page{background:#fff;box-shadow:none;border-left:1px solid #d9d9d9;border-right:1px solid #d9d9d9}
-  .rail{background:#f2f2f2}
+  body{background:var(--bg)}
+  .stage{background:var(--bg)}
+  .page{background:var(--cream);box-shadow:none;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .rail{background:var(--bg-soft)}
   .rail-card,.rail-nav a.is-active{box-shadow:none;border-radius:8px}
-  .fv{background:#fff}
+  .rail-left .rail-card .tagline,.fv h1,.fv h1 .ch{font-family:var(--sans);font-weight:700}
+  .fv{background:var(--bg-soft)}
   .canopy,.canopy-2,.wash,.sunrays,.glint,.bokeh,.leaf-bg{display:none!important}
-  .eyebrow{font-style:normal;font-weight:700;color:#00118f;letter-spacing:.08em;font-size:14px}
-  .eyebrow::after{background:#0017c1;width:48px;height:3px}
+  .eyebrow{font-style:normal;font-weight:700;color:var(--accent);letter-spacing:.08em;font-size:14px}
+  .eyebrow::after{background:var(--accent);width:48px;height:3px}
   .section-title{letter-spacing:0;line-height:1.5}
-  .section-title small{font-style:normal;color:#00118f;letter-spacing:.08em}
-  a{color:#00118f;text-underline-offset:3px}
+  .section-title small{font-style:normal;color:var(--accent);letter-spacing:.08em}
+  a{color:var(--accent);text-underline-offset:3px}
   a:hover{text-decoration:underline}
-  :focus-visible{outline:3px solid #0017c1!important;outline-offset:3px}
+  :focus-visible{outline:3px solid var(--accent)!important;outline-offset:3px}
   button,.menu-btn,.sticky-btn,.line-cta,.cta-dark,.social-link{min-height:48px}
   .menu-btn{min-width:48px}
-  .sticky-bottom{background:#fff;border-top:1px solid #949494;box-shadow:none}
-  .sticky-btn{background:#0017c1;box-shadow:none;border-radius:8px;font-size:16px}
-  .sticky-web{color:#00118f}
-  footer{background:#1a1a1a}
-  footer .copy{color:#d9d9d9;letter-spacing:.04em}
+  .sticky-bottom{background:var(--cream);border-top:1px solid var(--line);box-shadow:none}
+  .sticky-btn{background:#06A847;box-shadow:none;border-radius:8px;font-size:16px}
+  .sticky-web{color:var(--accent)}
+  footer{background:var(--footer-bg)}
+  footer .copy{color:var(--footer-text);letter-spacing:.04em}
   *{border-radius:8px}
   img{border-radius:8px}
-  .skip-link{position:absolute;left:16px;top:-64px;z-index:200;background:#0017c1;color:#fff;padding:12px 24px;font-weight:700}
+  .skip-link{position:absolute;left:16px;top:-64px;z-index:200;background:var(--cta-dark);color:#fff;padding:12px 24px;font-weight:700}
   .skip-link:focus{top:16px;color:#fff}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -1428,7 +1429,6 @@
   <aside class="rail rail-left" aria-hidden="true">
     <div class="rail-card">
       <img class="mark" src="assets/logo.webp" alt="" width="600" height="584" loading="lazy" decoding="async" />
-      <div class="eyebrow">Marriage Support</div>
       <div class="tagline">『選ばれる自分』<br>自分を好きになる<br>新しい婚活</div>
       <p class="desc">20代〜30代前半が選ぶ、
 遠回りしない賢い婚活</p>
@@ -1449,7 +1449,7 @@
       <img src="assets/logo.webp" alt="" width="600" height="584" decoding="async" />
       <span class="text">
         <span class="jp">結婚相談所</span>
-        <span class="en">EN BLOOM SUN</span>
+        
       </span>
     </a>
     <span class="ibj-badge"><span class="ibj-lbl">IBJ</span>正規加盟店</span>
@@ -1465,20 +1465,20 @@
       <img src="assets/logo.webp" alt="" width="600" height="584" loading="lazy" decoding="async" />
       <span class="lbl">
         <span class="jp">結婚相談所</span>
-        <span class="en">EN BLOOM SUN</span>
+        
       </span>
     </div>
     <div class="menu-drawer-body">
-      <div class="sect">CONTENTS</div>
+      <div class="sect">目次</div>
       <ul class="menu-nav">
-        <li><a href="#fv"        data-target=".fv"        ><span class="nm">01</span><span class="nv"><span class="ja">トップ</span><span class="en">First View</span></span></a></li>
-        <li><a href="#problem"   data-target=".problem"   ><span class="nm">02</span><span class="nv"><span class="ja">お悩み</span><span class="en">Worries</span></span></a></li>
-        <li><a href="#foryou"    data-target=".foryou"    ><span class="nm">03</span><span class="nv"><span class="ja">こんな方へ</span><span class="en">For You</span></span></a></li>
-        <li><a href="#counselor" data-target=".counselor" ><span class="nm">04</span><span class="nv"><span class="ja">代表の想い</span><span class="en">Counselor</span></span></a></li>
-        <li><a href="#pricing"   data-target=".pricing"   ><span class="nm">05</span><span class="nv"><span class="ja">料金プラン</span><span class="en">Plan</span></span></a></li>
-        <li><a href="#flow"      data-target=".flow"      ><span class="nm">06</span><span class="nv"><span class="ja">成婚までの流れ</span><span class="en">Flow</span></span></a></li>
-        <li><a href="#faq"       data-target=".faq"       ><span class="nm">07</span><span class="nv"><span class="ja">よくある質問</span><span class="en">FAQ</span></span></a></li>
-        <li><a href="#cta"       data-target=".cta-line"  ><span class="nm">08</span><span class="nv"><span class="ja">LINE相談</span><span class="en">Contact</span></span></a></li>
+        <li><a href="#fv"        data-target=".fv"        ><span class="nm">01</span><span class="nv"><span class="ja">トップ</span></span></a></li>
+        <li><a href="#problem"   data-target=".problem"   ><span class="nm">02</span><span class="nv"><span class="ja">お悩み</span></span></a></li>
+        <li><a href="#foryou"    data-target=".foryou"    ><span class="nm">03</span><span class="nv"><span class="ja">こんな方へ</span></span></a></li>
+        <li><a href="#counselor" data-target=".counselor" ><span class="nm">04</span><span class="nv"><span class="ja">代表の想い</span></span></a></li>
+        <li><a href="#pricing"   data-target=".pricing"   ><span class="nm">05</span><span class="nv"><span class="ja">料金プラン</span></span></a></li>
+        <li><a href="#flow"      data-target=".flow"      ><span class="nm">06</span><span class="nv"><span class="ja">成婚までの流れ</span></span></a></li>
+        <li><a href="#faq"       data-target=".faq"       ><span class="nm">07</span><span class="nv"><span class="ja">よくある質問</span></span></a></li>
+        <li><a href="#cta"       data-target=".cta-line"  ><span class="nm">08</span><span class="nv"><span class="ja">LINE相談</span></span></a></li>
       </ul>
     </div>
     <div class="menu-drawer-foot">
@@ -1521,7 +1521,6 @@
     </div>
     <div class="fv-logo-mark"><img src="assets/logo.webp" alt="EN BLOOM SUN" width="600" height="584" decoding="async" /></div>
     <div class="wrap">
-      <div class="eyebrow">Marriage Support</div>
       <h1 id="fv-h1">
         <span class="fv-location">品川区大井の結婚相談所<br>EN BLOOM SUN</span>
         <span class="h1-visual" data-anim-text>『選ばれる自分』
@@ -1559,8 +1558,7 @@
   <!-- ANSWER SUMMARY -->
   <section id="summary" class="answer-hub" aria-labelledby="summary-title" data-screen-label="01b Summary">
     <div class="wrap">
-      <div class="eyebrow">About</div>
-      <h2 class="section-title reveal" id="summary-title">EN BLOOM SUNの特徴<small>QUICK ANSWER</small></h2>
+      <h2 class="section-title reveal" id="summary-title">EN BLOOM SUNの特徴</h2>
       <p class="lead reveal" data-delay="1">東京・品川区大井のIBJ正規加盟店。20代〜30代前半の婚活を全国オンラインで支援します。</p>
     </div>
     <div class="fact-grid reveal reveal-scale" aria-label="EN BLOOM SUNの基本情報">
@@ -1587,7 +1585,6 @@
   <!-- PROBLEM -->
   <section id="problem" class="problem" data-screen-label="02 Problem">
     <div class="wrap">
-      <div class="eyebrow">Worries</div>
       <h2 class="section-title reveal">こんなお悩み、<br>ありませんか？</h2>
       <p class="lead reveal" data-delay="1">本気で結婚を考えているけれど、<br>一歩を踏み出せずにいる方へ。</p>
     </div>
@@ -1621,12 +1618,11 @@
   <!-- FOR YOU -->
   <section id="foryou" class="foryou" data-screen-label="02b For You">
     <div class="wrap">
-      <div class="eyebrow">For You</div>
-      <h2 class="section-title reveal">こんな方のための<br>結婚相談所です<small>WHO WE'RE FOR</small></h2>
+      <h2 class="section-title reveal">こんな方のための<br>結婚相談所です</h2>
     </div>
 
     <div class="foryou-target reveal reveal-scale">
-      <div class="lbl">TARGET</div>
+      <div class="lbl">対象</div>
       <div class="range"><em>20</em>〜<em>30</em>代前半の方</div>
       <div class="note">同世代の目線で、無理なく自然体の婚活を。</div>
     </div>
@@ -1665,17 +1661,15 @@
   <!-- COUNSELOR -->
   <section id="counselor" class="counselor" data-screen-label="03 Counselor">
     <div class="wrap">
-      <div class="eyebrow">Counselor</div>
-      <h2 class="section-title reveal">代表カウンセラーの想い<small>MESSAGE FROM COUNSELOR</small></h2>
+      <h2 class="section-title reveal">代表カウンセラーの想い</h2>
     </div>
     <div class="counselor-photo reveal reveal-scale">
       <picture class="cp-layer cp-base"><source srcset="assets/counselor.webp" type="image/webp" /><img src="assets/counselor.png" alt="代表カウンセラー 西川" width="404" height="470" loading="lazy" decoding="async" /></picture>
       <picture class="cp-layer cp-alt" aria-hidden="true"><source srcset="assets/counselor-2.webp" type="image/webp" /><img src="assets/counselor-2.png" alt="" width="404" height="470" loading="lazy" decoding="async" /></picture>
     </div>
     <div class="counselor-name-card reveal" data-delay="1">
-      <div class="role">Representative Counselor</div>
+      <div class="role">代表カウンセラー</div>
       <div class="name-jp">西川</div>
-      <div class="name-en">NISHIKAWA</div>
     </div>
 
     <p class="counselor-quote reveal">「迷い、悩んだ <span class="accent">5年間</span>。<br>だからこそ、<br>あなたの気持ちが分かります。」</p>
@@ -1705,8 +1699,7 @@
   <!-- REVIEWS -->
   <section id="reviews" class="reviews" data-screen-label="03b Reviews">
     <div class="wrap">
-      <div class="eyebrow">Reviews</div>
-      <h2 class="section-title reveal">ご相談者さまの声<small>REVIEWS ON IBJ</small></h2>
+      <h2 class="section-title reveal">ご相談者さまの声</h2>
       <div class="reviews-summary reveal">
         <div class="reviews-stars" aria-hidden="true">★★★★★</div>
         <p class="reviews-score">IBJクチコミ平均 <strong>5.0</strong>（6件）</p>
@@ -1749,8 +1742,7 @@
   <!-- PRICING -->
   <section id="pricing" class="pricing" data-screen-label="04 Pricing">
     <div class="wrap">
-      <div class="eyebrow">Plan</div>
-      <h2 class="section-title reveal">料金プラン<small>SIMPLE PRICING</small></h2>
+      <h2 class="section-title reveal">料金プラン</h2>
     </div>
     <div class="price-table-wrap reveal reveal-scale">
       <table class="price-table">
@@ -1780,7 +1772,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr><th colspan="4" class="row-h">FEE / 料金</th></tr>
+          <tr><th colspan="4" class="row-h">料金</th></tr>
           <tr>
             <th scope="row">月額料金</th>
             <td><span class="yen">5,500</span><span class="unit">円 / 月</span></td>
@@ -1812,7 +1804,7 @@
             <td><span class="yen-sm">220,000</span><span class="unit">円</span></td>
           </tr>
 
-          <tr><th colspan="4" class="row-h">SUPPORT / サポート内容</th></tr>
+          <tr><th colspan="4" class="row-h">サポート内容</th></tr>
           <tr>
             <th scope="row">オンライン面談</th>
             <td>月1回</td>
@@ -1872,47 +1864,46 @@
   <!-- FLOW -->
   <section id="flow" class="flow" data-screen-label="05 Flow">
     <div class="wrap">
-      <div class="eyebrow">Flow</div>
-      <h2 class="section-title reveal">ご入会から成婚までの流れ<small>STEPS TO HAPPINESS</small></h2>
+      <h2 class="section-title reveal">ご入会から成婚までの流れ</h2>
     </div>
     <div class="steps">
       <div class="step reveal reveal-left">
-        <div class="badge"><span class="lbl">Step</span><span class="n">01</span></div>
+        <div class="badge"><span class="lbl">手順</span><span class="n">01</span></div>
         <div>
           <h3>無料カウンセリング</h3>
           <p>オンラインまたは対面で、今のお悩みや結婚への想いを伺います。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="1">
-        <div class="badge"><span class="lbl">Step</span><span class="n">02</span></div>
+        <div class="badge"><span class="lbl">手順</span><span class="n">02</span></div>
         <div>
           <h3>ご入会・プロフィール作成</h3>
           <p>あなたの魅力伝わるプロフィールを一緒に作り込みます。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="2">
-        <div class="badge"><span class="lbl">Step</span><span class="n">03</span></div>
+        <div class="badge"><span class="lbl">手順</span><span class="n">03</span></div>
         <div>
           <h3>お相手紹介・お見合い</h3>
           <p>価値観の合う方をご紹介。お見合いの日程調整・場所設定まで代行します。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="3">
-        <div class="badge"><span class="lbl">Step</span><span class="n">04</span></div>
+        <div class="badge"><span class="lbl">手順</span><span class="n">04</span></div>
         <div>
           <h3>仮交際スタート</h3>
           <p>不安や悩みをフォロー。デート前後のアドバイス・フィードバックで、お相手との関係を深めます。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="4">
-        <div class="badge"><span class="lbl">Step</span><span class="n">05</span></div>
+        <div class="badge"><span class="lbl">手順</span><span class="n">05</span></div>
         <div>
           <h3>真剣交際・プロポーズ</h3>
           <p>結婚を前提とした真剣交際へ。プロポーズまでサポート。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="5">
-        <div class="badge"><span class="lbl">Step</span><span class="n">06</span></div>
+        <div class="badge"><span class="lbl">手順</span><span class="n">06</span></div>
         <div>
           <h3>ご成婚</h3>
           <p>新しい人生のスタートを、お祝いします。ご成婚後のご相談も可能です◎</p>
@@ -1924,8 +1915,7 @@
   <!-- FAQ -->
   <section id="faq" class="faq" data-screen-label="06 FAQ">
     <div class="wrap">
-      <div class="eyebrow">FAQ</div>
-      <h2 class="section-title reveal">よくあるご質問<small>FREQUENTLY ASKED</small></h2>
+      <h2 class="section-title reveal">よくあるご質問</h2>
     </div>
     <div class="faqs">
       <div class="faq-item open">
@@ -1986,7 +1976,6 @@
   <!-- CTA -->
   <section id="cta" class="cta-line" data-screen-label="07 CTA">
     <div class="wrap">
-      <div class="eyebrow">Contact</div>
       <h2>まずは <span class="accent">LINE</span> で<br>気軽にご相談ください</h2>
       <p>LINE友だち追加で、初回カウンセリングのご予約を承ります。</p>
     </div>
@@ -2014,7 +2003,7 @@
       <img src="assets/logo.webp" alt="" width="600" height="584" loading="lazy" decoding="async" />
       <span class="text">
         <span class="jp">結婚相談所</span>
-        <span class="en">EN BLOOM SUN</span>
+        
       </span>
     </div>
     <nav>
@@ -2124,17 +2113,17 @@
   <!-- RIGHT RAIL (desktop only) -->
   <aside class="rail rail-right" aria-label="目次">
     <div class="rail-head">
-      <b>CONTENTS</b><span>本ページ目次</span>
+      <b>目次</b>
     </div>
     <ul class="rail-nav" id="rail-nav">
-      <li><a href="#fv"        data-target=".fv"        ><span class="nm">01</span><span class="nv"><span class="ja">トップ</span><span class="en">First View</span></span></a></li>
-      <li><a href="#problem"   data-target=".problem"   ><span class="nm">02</span><span class="nv"><span class="ja">お悩み</span><span class="en">Worries</span></span></a></li>
-      <li><a href="#foryou"    data-target=".foryou"    ><span class="nm">03</span><span class="nv"><span class="ja">こんな方へ</span><span class="en">For You</span></span></a></li>
-      <li><a href="#counselor" data-target=".counselor" ><span class="nm">04</span><span class="nv"><span class="ja">代表の想い</span><span class="en">Counselor</span></span></a></li>
-      <li><a href="#pricing"   data-target=".pricing"   ><span class="nm">05</span><span class="nv"><span class="ja">料金プラン</span><span class="en">Plan</span></span></a></li>
-      <li><a href="#flow"      data-target=".flow"      ><span class="nm">06</span><span class="nv"><span class="ja">成婚までの流れ</span><span class="en">Flow</span></span></a></li>
-      <li><a href="#faq"       data-target=".faq"       ><span class="nm">07</span><span class="nv"><span class="ja">よくある質問</span><span class="en">FAQ</span></span></a></li>
-      <li><a href="#cta"       data-target=".cta-line"  ><span class="nm">08</span><span class="nv"><span class="ja">LINE相談</span><span class="en">Contact</span></span></a></li>
+      <li><a href="#fv"        data-target=".fv"        ><span class="nm">01</span><span class="nv"><span class="ja">トップ</span></span></a></li>
+      <li><a href="#problem"   data-target=".problem"   ><span class="nm">02</span><span class="nv"><span class="ja">お悩み</span></span></a></li>
+      <li><a href="#foryou"    data-target=".foryou"    ><span class="nm">03</span><span class="nv"><span class="ja">こんな方へ</span></span></a></li>
+      <li><a href="#counselor" data-target=".counselor" ><span class="nm">04</span><span class="nv"><span class="ja">代表の想い</span></span></a></li>
+      <li><a href="#pricing"   data-target=".pricing"   ><span class="nm">05</span><span class="nv"><span class="ja">料金プラン</span></span></a></li>
+      <li><a href="#flow"      data-target=".flow"      ><span class="nm">06</span><span class="nv"><span class="ja">成婚までの流れ</span></span></a></li>
+      <li><a href="#faq"       data-target=".faq"       ><span class="nm">07</span><span class="nv"><span class="ja">よくある質問</span></span></a></li>
+      <li><a href="#cta"       data-target=".cta-line"  ><span class="nm">08</span><span class="nv"><span class="ja">LINE相談</span></span></a></li>
     </ul>
   </aside>
 
