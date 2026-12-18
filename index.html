@@ -54,7 +54,7 @@
       "@id": "https://enbloomsun.com/#business",
       "name": "結婚相談所 EN BLOOM SUN",
       "alternateName": ["EN BLOOM SUN", "エンブルームサン"],
-      "description": "EN BLOOM SUNは、東京・品川区大井（大井町エリア）のIBJ正規加盟結婚相談所で、20代〜30代前半を対象に全国オンライン対応、月額5,500円〜、初回60分無料カウンセリングで自己分析シートを全員に進呈します。ボディメイク・ダイエット相談はPremiumプラン限定です。",
+      "description": "EN BLOOM SUNは、東京・品川区大井（大井町エリア）のIBJ正規加盟結婚相談所で、20代〜30代前半を対象に全国オンライン対応、月額5,500円〜、初回60分無料カウンセリングで自己分析シートを全員に進呈します。ボディメイク・ダイエット相談はプレミアムプラン限定です。",
       "url": "https://enbloomsun.com/",
       "image": "https://enbloomsun.com/og.jpg",
       "logo": {
@@ -127,7 +127,7 @@
             "price": "22000",
             "priceCurrency": "JPY",
             "availability": "https://schema.org/InStock",
-            "description": "入会金／登録料99,000円（税込）、成婚料220,000円（税込）。オンライン面談月4回、お見合い申込月200件まで、お相手紹介月5名、プロフィール添削無制限、LINE随時相談、ボディメイク相談（Premium限定）。",
+            "description": "入会金／登録料99,000円（税込）、成婚料220,000円（税込）。オンライン面談月4回、お見合い申込月200件まで、お相手紹介月5名、プロフィール添削無制限、LINE随時相談、ボディメイク相談（プレミアム限定）。",
             "itemOffered": { "@type": "Service", "name": "月4回のオンライン面談、手厚い婚活伴走サポート、ボディメイク相談" }
           }
         ]
@@ -258,7 +258,7 @@
       "name": "結婚相談所の総額はいくらかかりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Standardで3か月132,000円、6か月165,000円、12か月231,000円（入会金込み・税込）。成婚時は別途220,000円です。"
+        "text": "スタンダードで3か月132,000円、6か月165,000円、12か月231,000円（入会金込み・税込）。成婚時は別途220,000円です。"
       }
     },
     {
@@ -378,7 +378,7 @@
     margin:0 auto;
     background:var(--bg);
     position:relative;overflow:clip;
-    padding-bottom:96px;
+    padding-bottom:0;
   }
   section{position:relative}
   .wrap{padding:0 22px}
@@ -534,14 +534,14 @@
     box-shadow:0 4px 14px rgba(80,40,20,.06);
   }
   .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:500}
-  .logo img{width:34px;height:34px;object-fit:contain;flex:none}
+  .logo img{width:40px;height:40px;object-fit:contain;flex:none}
   .logo .text{display:flex;flex-direction:column;line-height:1.1}
   .logo .jp{font-size:11px;color:var(--ink);letter-spacing:.12em}
   .logo .en{font-family:var(--latin);font-size:15px;letter-spacing:.16em;color:var(--ink);margin-top:2px}
-  .menu-btn{width:34px;height:34px;display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:flex-end;cursor:pointer;z-index:61;position:relative}
+  .menu-btn{width:34px;height:34px;display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:center;cursor:pointer;z-index:61;position:relative}
   .menu-btn span{display:block;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .3s ease, width .3s ease, opacity .25s ease}
   .menu-btn span:nth-child(1){width:22px}
-  .menu-btn span:nth-child(2){width:18px}
+  .menu-btn span:nth-child(2){width:22px}
   .menu-btn.is-open span{width:22px}
   .menu-btn.is-open span:nth-child(1){transform:translateY(4px) rotate(45deg)}
   .menu-btn.is-open span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
@@ -618,12 +618,11 @@
   .fv h1 .ch{display:inline-block;opacity:0;transform:translateY(28px) rotate(-2deg);animation:fvCharIn .7s cubic-bezier(.2,.7,.2,1) both;
     font-family:var(--sans);
     font-weight:900;
-    letter-spacing:.06em;
+    letter-spacing:.02em;
   }
   .fv h1 .br{display:block}
   .fv .lead{opacity:0;transform:translateY(10px);animation:fvUp .8s ease-out 1.4s both}
   .fv-photo{opacity:0;transform:translateY(24px) scale(.98);animation:fvPhoto 1.1s cubic-bezier(.2,.7,.2,1) 1.6s both}
-  .fv-photo img{transform:scale(1.06);animation:fvKenBurns 14s ease-in-out 2s infinite alternate}
   .fv .cta-dark{opacity:0;transform:translateY(12px);animation:fvUp .8s ease-out 1.9s both, fvCtaPulse 2.8s ease-in-out 3.5s infinite}
 
   @keyframes fvLogoIn{
@@ -692,9 +691,9 @@
   .fv h1{
     font-family:var(--serif);font-weight:var(--display-weight);
     /* sized so each line fits without mid-line wrap on ≥320px screens */
-    font-size: clamp(26px, 7.8vw, 38px);
+    font-size: clamp(24px, 7.2vw, 36px);
     line-height:1.45;letter-spacing:.02em;text-align:center;
-    margin-top:22px;color:var(--ink);
+    margin-top:22px;color:var(--ink);padding:0 6px;
     /* avoid CJK auto-wrap inside a line */
     word-break:keep-all;overflow-wrap:normal;
   }
@@ -717,10 +716,11 @@
   }
   .pill-wrap{text-align:center}
   .fv-photo{
-    margin:30px 18px 0;border-radius:6px;overflow:hidden;
-    box-shadow:0 10px 30px rgba(80,40,20,.10);
+    margin:30px 18px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;
   }
-  .fv-photo img{width:100%;height:auto}
+  .fv-half{display:block;overflow:hidden;border-radius:16px;aspect-ratio:392/470}
+  .fv-half img{width:200%;max-width:none;height:100%;object-fit:cover}
+  .fv-half-r img{transform:translateX(-50%)}
   /* All primary CTAs use the same green LINE-button visual language ── */
   .cta-dark{
     display:flex;align-items:center;justify-content:center;gap:10px;
@@ -818,15 +818,14 @@
   .pricing{background:var(--cream);padding:var(--pad-section) 0 var(--pad-section-lg)}
   .price-table-wrap{margin:36px 14px 0;background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 6px 22px rgba(80,40,20,.05)}
   .price-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;color:var(--ink-2)}
-  .price-table col.col-label{width:30%}
-  .price-table col.col-plan{width:23.33%}
+  .price-table col.col-label{width:27%}
+  .price-table col.col-plan{width:24.33%}
   .price-table thead th{
-    background:var(--bg-soft);padding:14px 6px 12px;text-align:center;vertical-align:top;
+    background:var(--bg-soft);padding:14px 4px 12px;text-align:center;vertical-align:top;
     border-bottom:1px solid var(--line);position:relative
   }
   .price-table thead th.label-cell{background:var(--cream);border-right:1px solid var(--line)}
-  .price-table thead .ribbon{font-family:var(--latin);font-style:italic;color:var(--gold);font-size:11px;letter-spacing:.1em;font-weight:400}
-  .price-table thead .pname{font-family:var(--serif);font-size:15px;font-weight:var(--display-weight);letter-spacing:.08em;margin-top:2px;color:var(--ink);line-height:1.3}
+  .price-table thead .pname{font-family:var(--serif);font-size:13px;font-weight:var(--display-weight);letter-spacing:.02em;white-space:nowrap;margin-top:2px;color:var(--ink);line-height:1.3}
   .price-table thead th.featured{background:var(--surface-featured)}
   .price-table thead th.featured .pname{color:var(--accent)}
   .price-table thead .pop-badge{
@@ -834,7 +833,8 @@
     letter-spacing:.12em;padding:2px 8px;border-radius:999px;margin-top:6px;font-weight:600
   }
   .price-table tbody th,
-  .price-table tbody td{padding:14px 8px;border-bottom:1px solid var(--line-2);vertical-align:middle;text-align:center;line-height:1.5}
+  .price-table tbody td{padding:14px 6px;word-break:keep-all;border-bottom:1px solid var(--line-2);vertical-align:middle;text-align:center;line-height:1.5}
+  .price-table tbody td{white-space:nowrap}
   .price-table tbody th{
     text-align:left;font-family:var(--serif);font-weight:500;color:var(--ink);font-size:12px;letter-spacing:.04em;
     background:var(--cream);border-right:1px solid var(--line);padding-left:12px
@@ -862,7 +862,7 @@
   .total-cost h3{font-size:18px;text-align:center;margin:0 0 6px}
   .total-cost .tc-lead{text-align:center;font-size:12px;color:var(--muted);margin:0 0 18px;line-height:1.8}
   .total-cost table{width:100%;border-collapse:collapse;font-size:13px}
-  .total-cost th,.total-cost td{border-bottom:1px solid var(--line-2);padding:10px 6px;text-align:right}
+  .total-cost th,.total-cost td{border-bottom:1px solid var(--line-2);padding:10px 4px;text-align:right;white-space:nowrap;font-size:12.5px}
   .total-cost th:first-child,.total-cost td:first-child{text-align:left}
   .total-cost thead th{color:var(--muted);font-size:11px}
   .total-cost .tc-note{font-size:11px;color:var(--muted);line-height:1.9;margin:16px 0 0}
@@ -892,13 +892,11 @@
   .reviews-score{font-family:var(--serif);font-size:17px;color:var(--ink);margin-top:10px;letter-spacing:.04em}
   .reviews-score strong{font-size:24px;color:var(--accent)}
   .review-carousel{position:relative;margin-top:34px}
-  .review-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 22px 14px;scrollbar-width:none}
+  .review-cards{display:flex;gap:22px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;-webkit-overflow-scrolling:touch;padding:4px 22px 14px;scrollbar-width:none}
   .review-cards::-webkit-scrollbar{display:none}
-  .review-card{flex:0 0 85%;max-width:420px;scroll-snap-align:center;display:flex;flex-direction:column}
-  .review-card blockquote{flex:1}
+  .review-card{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column}
   .review-nav{display:flex;justify-content:center;gap:10px;margin-top:6px}
   .review-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--accent-soft);background:var(--white);color:var(--accent);font-size:18px;cursor:pointer;line-height:1}
-  @media (min-width:560px){.review-card{flex-basis:60%}}
   .review-card{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:22px;box-shadow:var(--shadow-sm)}
   .review-card .stars{color:var(--gold);font-size:15px;letter-spacing:.14em;line-height:1}
   .review-card blockquote{margin:14px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.95}
@@ -917,10 +915,10 @@
     font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:.04em;line-height:1.6;font-weight:500
   }
   .faq-q:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
-  .faq-q::before{content:"Q.";font-family:var(--latin);font-style:italic;color:var(--accent);font-size:20px;line-height:1;flex:none;padding-top:1px}
+  .faq-q::before{content:"質問";font-family:var(--sans);font-weight:700;color:var(--accent);font-size:13px;line-height:1.6;flex:none}
   .faq-q .chev{margin-left:auto;width:14px;height:14px;border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(45deg);transition:transform .3s;flex:none;margin-top:4px}
-  .faq-a{display:none;padding:0 22px 22px 50px;font-size:13px;color:var(--ink-2);line-height:1.95;border-top:1px dashed var(--line)}
-  .faq-a::before{content:"A.";font-family:var(--latin);font-style:italic;color:var(--gold);font-size:20px;display:block;margin:18px 0 8px;line-height:1}
+  .faq-a{display:none;padding:0 22px 22px 62px;font-size:13px;color:var(--ink-2);line-height:1.95;border-top:1px dashed var(--line)}
+  .faq-a::before{content:"回答";font-family:var(--sans);font-weight:700;color:var(--gold);font-size:13px;display:block;margin:18px 0 8px;line-height:1.6}
   .faq-item.open .faq-a{display:block}
   .faq-item.open .faq-q .chev{transform:rotate(225deg);margin-top:9px}
 
@@ -959,9 +957,9 @@
 
   /* ---------- Footer ---------- */
   /* ---------- Footer ---------- */
-  footer{padding:48px 26px 32px;text-align:center;background:var(--footer-bg);color:var(--footer-text)}
+  footer{padding:48px 26px 128px;text-align:center;background:var(--footer-bg);color:var(--footer-text)}
   footer .logo{flex-direction:column;align-items:center;gap:10px}
-  footer .logo img{width:88px;height:88px}
+  footer .logo img{width:120px;height:120px}
   footer .logo .text{align-items:center;text-align:center}
   footer .logo .jp,footer .logo .en{color:var(--bg)}
   footer .logo{justify-content:center;margin-bottom:22px}
@@ -1050,6 +1048,7 @@
   /* ---------- Sticky bottom ---------- */
   .sticky-bottom{
     position:fixed;bottom:0;left:0;right:0;z-index:50;
+    transition:transform .35s ease, visibility .35s ease;
     display:flex;align-items:center;gap:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 12px;
     background:var(--bg);
     box-shadow:0 -2px 12px rgba(80,40,20,.06);
@@ -1057,6 +1056,7 @@
   .sticky-web{display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.04em;flex:none}
   .sticky-web svg{width:24px;height:24px}
   .sticky-sep{width:1px;height:32px;background:var(--line)}
+  .sticky-bottom.is-hidden{transform:translateY(110%);visibility:hidden;pointer-events:none}
   .sticky-btn{
     flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
     background:#06A847;color:#fff;padding:14px 16px;border-radius:8px;
@@ -1070,7 +1070,7 @@
   /* ── Tiny phones ( ≦ 360px ) ──────────────────────────────── */
   @media (max-width:360px){
     .wrap{padding:0 18px}
-    .fv h1{font-size:clamp(22px, 6.8vw, 28px)}
+    .fv h1{font-size:clamp(20px, 6.4vw, 24px)}
     .section-title{font-size:26px}
     .fact-grid{grid-template-columns:1fr}
     .cta-dark{padding:20px 22px;font-size:15px}
@@ -1082,7 +1082,7 @@
 
   /* small responsive */
   @media (min-width:520px){
-    .fv h1{font-size:clamp(32px, 6.2vw, 44px)}
+    .fv h1{font-size:clamp(30px, 5vw, 36px)}
   }
 
 
@@ -1212,7 +1212,7 @@
   <aside class="rail rail-left" aria-hidden="true">
     <div class="rail-card">
       <img class="mark" src="assets/logo.webp" alt="" width="600" height="584" loading="lazy" decoding="async" />
-      <div class="tagline">アプリ婚活5年の代表が、<br>同世代の婚活に<br>伴走します</div>
+      <div class="tagline">アプリ婚活5年の<br>代表が、同世代の<br>婚活に伴走します</div>
       <p class="desc">20代〜30代前半向け。
 品川区大井・全国オンライン</p>
       <a href="https://lin.ee/Nhd2rTP" class="pill" aria-label="LINEで無料相談する" target="_blank" rel="noopener noreferrer" tabindex="-1" data-line-cta="side_rail">
@@ -1231,7 +1231,7 @@
       <img src="assets/logo.webp" alt="" width="600" height="584" decoding="async" />
       <span class="text">
         <span class="jp">結婚相談所</span>
-        
+        <span class="en">EN BLOOM SUN</span>
       </span>
     </a>
     <span class="ibj-badge"><span class="ibj-lbl">IBJ</span>正規加盟店</span>
@@ -1247,7 +1247,7 @@
       <img src="assets/logo.webp" alt="" width="600" height="584" loading="lazy" decoding="async" />
       <span class="lbl">
         <span class="jp">結婚相談所</span>
-        
+        <span class="en">EN BLOOM SUN</span>
       </span>
     </div>
     <div class="menu-drawer-body">
@@ -1257,10 +1257,11 @@
         <li><a href="#problem"   data-target=".problem"   ><span class="nm">02</span><span class="nv"><span class="ja">よく聞く声</span></span></a></li>
         <li><a href="#foryou"    data-target=".foryou"    ><span class="nm">03</span><span class="nv"><span class="ja">相談に来る人</span></span></a></li>
         <li><a href="#counselor" data-target=".counselor" ><span class="nm">04</span><span class="nv"><span class="ja">代表について</span></span></a></li>
-        <li><a href="#pricing"   data-target=".pricing"   ><span class="nm">05</span><span class="nv"><span class="ja">料金プラン</span></span></a></li>
-        <li><a href="#flow"      data-target=".flow"      ><span class="nm">06</span><span class="nv"><span class="ja">成婚までの流れ</span></span></a></li>
-        <li><a href="#faq"       data-target=".faq"       ><span class="nm">07</span><span class="nv"><span class="ja">よくある質問</span></span></a></li>
-        <li><a href="#cta"       data-target=".cta-line"  ><span class="nm">08</span><span class="nv"><span class="ja">LINE相談</span></span></a></li>
+        <li><a href="#reviews" data-target=".reviews" ><span class="nm">05</span><span class="nv"><span class="ja">クチコミ</span></span></a></li>
+        <li><a href="#pricing" data-target=".pricing" ><span class="nm">06</span><span class="nv"><span class="ja">料金プラン</span></span></a></li>
+        <li><a href="#flow" data-target=".flow" ><span class="nm">07</span><span class="nv"><span class="ja">成婚までの流れ</span></span></a></li>
+        <li><a href="#faq" data-target=".faq" ><span class="nm">08</span><span class="nv"><span class="ja">よくある質問</span></span></a></li>
+        <li><a href="#cta" data-target=".cta-line" ><span class="nm">09</span><span class="nv"><span class="ja">LINE相談</span></span></a></li>
       </ul>
     </div>
     <div class="menu-drawer-foot">
@@ -1285,7 +1286,7 @@
       <p class="lead">対象は20代〜30代前半。全国オンライン対応。</p>
       <div class="pill-wrap" hidden></div>
     </div>
-    <div class="fv-photo"><picture><source srcset="assets/fv-couple.webp" type="image/webp" /><img src="assets/fv-couple.png" alt="" width="784" height="470" fetchpriority="high" decoding="async" /></picture></div>
+    <div class="fv-photo" aria-hidden="true"><span class="fv-half"><picture><source srcset="assets/fv-couple.webp" type="image/webp" /><img src="assets/fv-couple.png" alt="" width="784" height="470" fetchpriority="high" decoding="async" /></picture></span><span class="fv-half fv-half-r"><picture><source srcset="assets/fv-couple.webp" type="image/webp" /><img src="assets/fv-couple.png" alt="" width="784" height="470" fetchpriority="high" decoding="async" /></picture></span></div>
     <a href="https://lin.ee/Nhd2rTP" class="cta-dark" aria-label="LINEで無料相談する" target="_blank" rel="noopener noreferrer" data-line-cta="hero">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.84 2 10.55c0 3.04 2.05 5.7 5.13 7.18-.23.86-.82 3.1-.94 3.59-.15.62.23.62.48.45.2-.13 3.21-2.18 4.51-3.06.27.04.55.07.82.07 5.52 0 10-3.84 10-8.55C22 5.84 17.52 2 12 2z"/></svg>
       <span class="lbl">LINEで無料相談する<small>初回60分無料・友だち追加で予約</small></span>
@@ -1411,7 +1412,7 @@
       <dl><dt>営業時間</dt><dd>平日 21:00〜23:00／土日 20:00〜23:00</dd></dl>
       <dl><dt>出身</dt><dd>京都</dd></dl>
       <dl><dt>趣味</dt><dd>海外旅行、筋トレ</dd></dl>
-      <dl><dt>MBTI</dt><dd>ENFJ-A（主人公）</dd></dl>
+      <dl><dt>性格タイプ</dt><dd>主人公タイプ（ENFJ-A）</dd></dl>
     </div>
 
   </section>
@@ -1427,7 +1428,7 @@
       </div>
     </div>
     <div class="review-carousel">
-    <div class="review-cards" id="reviewCards">
+    <div class="review-cards" id="reviewCards" tabindex="0" aria-label="クチコミ一覧（横スクロール）">
       <figure class="review-card reveal">
         <div class="stars" aria-label="星5つ">★★★★★</div>
         <blockquote>代表は男性で、私と同世代で若めのカウンセラーでした。ボディメイク相談もできて婚活相談もできるので、一石二鳥で嬉しい。私にはない視点からのアドバイスが具体的で実践しやすいと思いました。</blockquote>
@@ -1454,7 +1455,7 @@
         <figcaption><span class="rname">らっきょさん</span><span class="rmeta">6ヵ月前</span></figcaption>
       </figure>
     </div>
-    <div class="review-nav"><button type="button" aria-label="前のクチコミ" onclick="document.getElementById('reviewCards').scrollBy({left:-360,behavior:'smooth'})">‹</button><button type="button" aria-label="次のクチコミ" onclick="document.getElementById('reviewCards').scrollBy({left:360,behavior:'smooth'})">›</button></div>
+    <div class="review-nav"><button type="button" aria-label="前のクチコミ" onclick="const c=document.getElementById('reviewCards');c.scrollBy({left:-c.clientWidth,behavior:'smooth'})">‹</button><button type="button" aria-label="次のクチコミ" onclick="const c=document.getElementById('reviewCards');c.scrollBy({left:c.clientWidth,behavior:'smooth'})">›</button></div>
     </div>
     <p class="reviews-more reveal"><a href="https://www.ibjapan.com/area/tokyo/45646/" target="_blank" rel="noopener">IBJ掲載ページでクチコミを見る</a></p>
   </section>
@@ -1478,16 +1479,13 @@
           <tr>
             <th class="label-cell" scope="col">&nbsp;</th>
             <th scope="col">
-              <div class="ribbon">Light</div>
               <div class="pname">ライト</div>
             </th>
             <th scope="col" class="featured">
-              <div class="ribbon">Standard</div>
               <div class="pname">スタンダード</div>
               <div class="pop-badge">おすすめ</div>
             </th>
             <th scope="col">
-              <div class="ribbon">Premium</div>
               <div class="pname">プレミアム</div>
             </th>
           </tr>
@@ -1501,7 +1499,7 @@
             <td><span class="yen">22,000</span><span class="unit">円 / 月</span></td>
           </tr>
           <tr>
-            <th scope="row">入会金／登録料</th>
+            <th scope="row">入会金／<br>登録料</th>
             <td colspan="3">全プラン共通 <span class="yen-sm">99,000</span><span class="unit">円</span></td>
           </tr>
           <tr>
@@ -1511,19 +1509,19 @@
 
           <tr><th colspan="4" class="row-h">サポート内容</th></tr>
           <tr>
-            <th scope="row">オンライン面談</th>
+            <th scope="row">オンライン<br>面談</th>
             <td>月1回</td>
             <td class="featured">月2回</td>
             <td>月4回</td>
           </tr>
           <tr>
-            <th scope="row">お見合い申込</th>
+            <th scope="row">お見合い<br>申込</th>
             <td>月30件まで</td>
             <td class="featured">月50件まで</td>
             <td>月200件まで</td>
           </tr>
           <tr>
-            <th scope="row">プロフィール添削</th>
+            <th scope="row">プロフィール<br>添削</th>
             <td>初回のみ</td>
             <td class="featured">初回のみ</td>
             <td>無制限</td>
@@ -1541,7 +1539,7 @@
             <td><span class="check">✓</span></td>
           </tr>
           <tr>
-            <th scope="row">ボディメイク相談</th>
+            <th scope="row">ボディメイク<br>相談</th>
             <td><span class="dash">—</span></td>
             <td class="featured"><span class="dash">—</span></td>
             <td><span class="check">✓</span></td>
@@ -1557,12 +1555,12 @@
         <caption class="sr-only">総額シミュレーション</caption>
         <thead><tr><th scope="col">プラン</th><th scope="col">3か月</th><th scope="col">6か月</th><th scope="col">12か月</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Light</th><td>115,500円</td><td>132,000円</td><td>165,000円</td></tr>
-          <tr><th scope="row">Standard</th><td>132,000円</td><td>165,000円</td><td>231,000円</td></tr>
-          <tr><th scope="row">Premium</th><td>165,000円</td><td>231,000円</td><td>363,000円</td></tr>
+          <tr><th scope="row">ライト</th><td>115,500円</td><td>132,000円</td><td>165,000円</td></tr>
+          <tr><th scope="row">スタンダード</th><td>132,000円</td><td>165,000円</td><td>231,000円</td></tr>
+          <tr><th scope="row">プレミアム</th><td>165,000円</td><td>231,000円</td><td>363,000円</td></tr>
         </tbody>
       </table>
-      <p class="tc-note">※成婚時は別途220,000円（例：Standard 6か月成婚で385,000円）。</p>
+      <p class="tc-note">※成婚時は別途220,000円（例：スタンダード6か月成婚で385,000円）。</p>
     </div>
   </section>
 
@@ -1657,7 +1655,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a13">結婚相談所の総額はいくらかかりますか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a13" role="region">Standardで<strong>3か月132,000円、6か月165,000円、12か月231,000円</strong>（入会金込み・税込）。成婚時は別途220,000円です。</div>
+        <div class="faq-a" id="faq-a13" role="region">スタンダードで<strong>3か月132,000円、6か月165,000円、12か月231,000円</strong>（入会金込み・税込）。成婚時は別途220,000円です。</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a14">大井町で対面相談できますか？<span class="chev" aria-hidden="true"></span></button>
@@ -1702,7 +1700,7 @@
       <img src="assets/logo.webp" alt="" width="600" height="584" loading="lazy" decoding="async" />
       <span class="text">
         <span class="jp">結婚相談所</span>
-        
+        <span class="en">EN BLOOM SUN</span>
       </span>
     </div>
     <nav>
@@ -1744,7 +1742,7 @@
       <a href="/privacy.html#privacy">プライバシーポリシー</a>
       <a href="/privacy.html#commerce">特定商取引法に基づく表記</a>
     </div>
-    <div class="copy">© 2026 EN BLOOM SUN. All rights reserved.</div>
+    <div class="copy">© 2026 EN BLOOM SUN</div>
   </footer>
 
   <!-- PODCAST PICKER MODAL -->
@@ -1818,10 +1816,11 @@
       <li><a href="#problem"   data-target=".problem"   ><span class="nm">02</span><span class="nv"><span class="ja">よく聞く声</span></span></a></li>
       <li><a href="#foryou"    data-target=".foryou"    ><span class="nm">03</span><span class="nv"><span class="ja">相談に来る人</span></span></a></li>
       <li><a href="#counselor" data-target=".counselor" ><span class="nm">04</span><span class="nv"><span class="ja">代表について</span></span></a></li>
-      <li><a href="#pricing"   data-target=".pricing"   ><span class="nm">05</span><span class="nv"><span class="ja">料金プラン</span></span></a></li>
-      <li><a href="#flow"      data-target=".flow"      ><span class="nm">06</span><span class="nv"><span class="ja">成婚までの流れ</span></span></a></li>
-      <li><a href="#faq"       data-target=".faq"       ><span class="nm">07</span><span class="nv"><span class="ja">よくある質問</span></span></a></li>
-      <li><a href="#cta"       data-target=".cta-line"  ><span class="nm">08</span><span class="nv"><span class="ja">LINE相談</span></span></a></li>
+      <li><a href="#reviews" data-target=".reviews" ><span class="nm">05</span><span class="nv"><span class="ja">クチコミ</span></span></a></li>
+      <li><a href="#pricing" data-target=".pricing" ><span class="nm">06</span><span class="nv"><span class="ja">料金プラン</span></span></a></li>
+      <li><a href="#flow" data-target=".flow" ><span class="nm">07</span><span class="nv"><span class="ja">成婚までの流れ</span></span></a></li>
+      <li><a href="#faq" data-target=".faq" ><span class="nm">08</span><span class="nv"><span class="ja">よくある質問</span></span></a></li>
+      <li><a href="#cta" data-target=".cta-line" ><span class="nm">09</span><span class="nv"><span class="ja">LINE相談</span></span></a></li>
     </ul>
   </aside>
 
@@ -2033,8 +2032,7 @@
       for (const item of map) {
         if (item.top <= y) current = item;
       }
-      map.forEach(({a}) => a.classList.toggle('is-active', a === current.a));
-      // P2 follow-up could add aria-current here
+      map.forEach(({a}) => { const on = a === current.a; a.classList.toggle('is-active', on); if (on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
       ticking = false;
     };
     const onScroll = () => {
@@ -2046,6 +2044,28 @@
     setActive();
     window.addEventListener('scroll', onScroll, {passive:true});
     window.addEventListener('resize', () => { measure(); setActive(); });
+  })();
+
+  // Sticky LINE bar: hide while the hero CTA is on screen (avoid duplication)
+  // and while the contact card / footer is visible.
+  (function(){
+    const bar = document.querySelector('.sticky-bottom');
+    const heroCta = document.querySelector('.fv .cta-dark');
+    if(!bar || !heroCta || !('IntersectionObserver' in window)) return;
+    let pastHero = false, nearEnd = false;
+    const update = () => bar.classList.toggle('is-hidden', !pastHero || nearEnd);
+    new IntersectionObserver((es) => {
+      pastHero = es[0].boundingClientRect.bottom < 0;
+      update();
+    }).observe(heroCta);
+    const seen = new Set();
+    const endIo = new IntersectionObserver((es) => {
+      es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+      nearEnd = seen.size > 0;
+      update();
+    });
+    document.querySelectorAll('.line-card, footer').forEach(el => endIo.observe(el));
+    bar.classList.add('is-hidden');
   })();
 </script>
 
