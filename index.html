@@ -66,7 +66,7 @@
         "width": 512,
         "height": 512
       },
-      "slogan": "『選ばれる自分』自分を好きになる新しい婚活",
+      "slogan": "アプリ婚活5年の代表が、同世代の婚活に伴走します",
       "founder": { "@id": "https://enbloomsun.com/#founder" },
       "address": {
         "@type": "PostalAddress",
@@ -1411,6 +1411,37 @@
   .skip-link:focus{top:16px;color:#fff}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+  /* v3見直し: 影・グラデーション・装飾を抑え、罫線と余白で区切る */
+  .petal,.sparkle{display:none!important}
+  .stage,.fv,.problem,.foryou,.counselor,.pricing,.flow,.faq,.cta-line,.answer-hub{background-image:none}
+  *{border-radius:4px}
+  img{border-radius:4px}
+  .cta-dark,.line-btn,.sticky-btn,.rail-left .pill,.line-cta{border-radius:8px;box-shadow:none!important;animation:none}
+  .fv-photo,.counselor-photo,.price-table-wrap,.total-cost,.line-card,.counselor-name-card,.foryou-target{box-shadow:none}
+  .fv-logo-mark img{filter:none;animation:none}
+  .fact-grid dl{border-radius:4px}
+  /* カード列を罫線区切りのリストに */
+  .problem-list{gap:0;margin-top:30px;border-top:1px solid var(--line)}
+  .problem-card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 4px}
+  .problem-card .num{font-style:normal;font-size:15px;font-weight:700;min-width:30px;padding-top:4px}
+  .problem-bridge{font-size:16px;margin-top:34px}
+  .problem-bridge::before{display:none}
+  .foryou-list{gap:0;margin-top:26px;border-top:1px solid var(--line)}
+  .foryou-card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:22px 4px}
+  .foryou-target{border-radius:4px}
+  .fv-features{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:26px}
+  .fv-feature{font-size:13px;padding:2px 8px;text-align:center}
+  .counselor-name-card{margin:-1px 22px 0;border-top:0}
+  .profile-table{border-radius:4px}
+  .review-card{box-shadow:none;border-radius:4px}
+  .reviews-more a{border-radius:8px}
+  .faq-item{border-radius:4px}
+  .step .badge{box-shadow:none}
+  .perk{border-radius:4px;background:transparent}
+  .pricing .lead{text-align:center;margin-top:16px;color:var(--ink-2);font-size:14px;line-height:1.9;padding:0 28px}
+  .reveal{transform:none;transition:opacity .5s ease}
+  .reveal-left,.reveal-right,.reveal-scale{transform:none}
+
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
@@ -1423,9 +1454,9 @@
   <aside class="rail rail-left" aria-hidden="true">
     <div class="rail-card">
       <img class="mark" src="assets/logo.webp" alt="" width="600" height="584" loading="lazy" decoding="async" />
-      <div class="tagline">『選ばれる自分』<br>自分を好きになる<br>新しい婚活</div>
-      <p class="desc">20代〜30代前半が選ぶ、
-遠回りしない賢い婚活</p>
+      <div class="tagline">アプリ婚活5年の代表が、<br>同世代の婚活に<br>伴走します</div>
+      <p class="desc">20代〜30代前半向け。
+品川区大井・全国オンライン</p>
       <a href="https://lin.ee/Nhd2rTP" class="pill" aria-label="LINEで無料相談する" target="_blank" rel="noopener noreferrer" tabindex="-1" data-line-cta="side_rail">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.84 2 10.55c0 3.04 2.05 5.7 5.13 7.18-.23.86-.82 3.1-.94 3.59-.15.62.23.62.48.45.2-.13 3.21-2.18 4.51-3.06.27.04.55.07.82.07 5.52 0 10-3.84 10-8.55C22 5.84 17.52 2 12 2z"/></svg>
         <span>LINEで無料相談<small>
@@ -1466,9 +1497,9 @@
       <div class="sect">目次</div>
       <ul class="menu-nav">
         <li><a href="#fv"        data-target=".fv"        ><span class="nm">01</span><span class="nv"><span class="ja">トップ</span></span></a></li>
-        <li><a href="#problem"   data-target=".problem"   ><span class="nm">02</span><span class="nv"><span class="ja">お悩み</span></span></a></li>
-        <li><a href="#foryou"    data-target=".foryou"    ><span class="nm">03</span><span class="nv"><span class="ja">こんな方へ</span></span></a></li>
-        <li><a href="#counselor" data-target=".counselor" ><span class="nm">04</span><span class="nv"><span class="ja">代表の想い</span></span></a></li>
+        <li><a href="#problem"   data-target=".problem"   ><span class="nm">02</span><span class="nv"><span class="ja">よく聞く声</span></span></a></li>
+        <li><a href="#foryou"    data-target=".foryou"    ><span class="nm">03</span><span class="nv"><span class="ja">相談に来る人</span></span></a></li>
+        <li><a href="#counselor" data-target=".counselor" ><span class="nm">04</span><span class="nv"><span class="ja">代表について</span></span></a></li>
         <li><a href="#pricing"   data-target=".pricing"   ><span class="nm">05</span><span class="nv"><span class="ja">料金プラン</span></span></a></li>
         <li><a href="#flow"      data-target=".flow"      ><span class="nm">06</span><span class="nv"><span class="ja">成婚までの流れ</span></span></a></li>
         <li><a href="#faq"       data-target=".faq"       ><span class="nm">07</span><span class="nv"><span class="ja">よくある質問</span></span></a></li>
@@ -1517,11 +1548,11 @@
     <div class="wrap">
       <h1 id="fv-h1">
         <span class="fv-location">品川区大井の結婚相談所<br>EN BLOOM SUN</span>
-        <span class="h1-visual" data-anim-text>『選ばれる自分』
-自分を好きになる
-新しい婚活</span>
+        <span class="h1-visual" data-anim-text>アプリ婚活5年の代表が、
+同世代の婚活に
+伴走します</span>
       </h1>
-      <p class="lead">20代〜30代前半が選ぶ、遠回りしない賢い婚活</p>
+      <p class="lead">対象は20代〜30代前半。品川区大井を拠点に、全国オンラインで相談を受けています。</p>
       <div class="pill-wrap" hidden></div>
     </div>
     <div class="fv-trust reveal">
@@ -1534,17 +1565,11 @@
     </a>
     <p class="cta-reassurance">自己分析シート付き。相談だけでもOK、無理な勧誘はありません。</p>
     <div class="fv-features">
-      <div class="fv-feature">
-        <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="8" y="3" width="12" height="22" rx="2.5"/><path d="M12 21.5h4"/><path d="M14 8.4c-1-1.1-2.7-.5-2.7.9 0 1.3 1.7 2.3 2.7 2.9 1-.6 2.7-1.6 2.7-2.9 0-1.4-1.7-2-2.7-.9z"/></svg>
-        <span>アプリ経験者の視点</span>
+      <div class="fv-feature"><span>アプリ経験者の視点</span>
       </div>
-      <div class="fv-feature">
-        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="9" cy="10" r="3"/><circle cx="19" cy="10" r="3"/><path d="M3 20c1-3 4-4 6-4s5 1 6 4"/><path d="M13 20c1-3 4-4 6-4s5 1 6 4"/></svg>
-        <span>同世代カウンセラー</span>
+      <div class="fv-feature"><span>同世代カウンセラー</span>
       </div>
-      <div class="fv-feature">
-        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h20"/><path d="M5 10v8"/><path d="M8 11.5v5"/><path d="M23 10v8"/><path d="M20 11.5v5"/></svg>
-        <span>ボディメイク相談（プレミアム限定）</span>
+      <div class="fv-feature"><span>ボディメイク相談（プレミアム限定）</span>
       </div>
     </div>
   </section>
@@ -1579,74 +1604,64 @@
   <!-- PROBLEM -->
   <section id="problem" class="problem" data-screen-label="02 Problem">
     <div class="wrap">
-      <h2 class="section-title reveal">こんなお悩み、<br>ありませんか？</h2>
-      <p class="lead reveal" data-delay="1">本気で結婚を考えているけれど、<br>一歩を踏み出せずにいる方へ。</p>
+      <h2 class="section-title reveal">相談でよく聞く声</h2>
+      <p class="lead reveal" data-delay="1">無料相談で、実際に聞くことが多い話です。</p>
     </div>
     <div class="problem-list">
       <div class="problem-card reveal" data-delay="1">
         <div class="num">01</div>
         <div>
-          <h3>マッチングアプリに疲れた</h3>
-          <p>軽い気持ちの相手ばかりで、<strong>本気の人と出会えない</strong>。不毛なやりとりだけで終わってしまう。</p>
+          <h3>アプリのやりとりで終わってしまう</h3>
+          <p>マッチしても会う前に途切れる。会えても結婚の話にならない。代表も5年間、同じところでつまずきました。</p>
         </div>
       </div>
       <div class="problem-card reveal" data-delay="2">
         <div class="num">02</div>
         <div>
-          <h3>同世代からのサポートが欲しい</h3>
-          <p>事務的なやり取り、合わない相手の紹介ばかり。同世代からの<strong>役立つフィードバック</strong>が欲しい。</p>
+          <h3>相談相手が事務的で物足りない</h3>
+          <p>紹介は来るけれど、なぜ合わなかったのか説明がない。お見合いの後に振り返りを話せる相手がほしい、という声です。</p>
         </div>
       </div>
       <div class="problem-card reveal" data-delay="3">
         <div class="num">03</div>
         <div>
-          <h3>自分を変えたい</h3>
-          <p>今の自分を好きになれない。<strong>今の自分を変えて、自信を持ちたい</strong>。</p>
+          <h3>写真や体形に自信が持てない</h3>
+          <p>プロフィール写真を撮る前から気が重い、という相談も多いです。プレミアムプランではボディメイク相談もできます。</p>
         </div>
       </div>
     </div>
-    <p class="problem-bridge reveal">その悩み、あなたと同世代のカウンセラーが
-一緒に解きほぐします。</p>
+    <p class="problem-bridge reveal">どれも、無料相談でそのまま話してもらって大丈夫です。</p>
   </section>
 
   <!-- FOR YOU -->
   <section id="foryou" class="foryou" data-screen-label="02b For You">
     <div class="wrap">
-      <h2 class="section-title reveal">こんな方のための<br>結婚相談所です</h2>
+      <h2 class="section-title reveal">相談に来ることが多い人</h2>
     </div>
 
     <div class="foryou-target reveal reveal-scale">
       <div class="lbl">対象</div>
       <div class="range"><em>20</em>〜<em>30</em>代前半の方</div>
-      <div class="note">同世代の目線で、無理なく自然体の婚活を。</div>
+      <div class="note">代表も30代です。営業時間は平日21:00〜23:00、土日20:00〜23:00。</div>
     </div>
 
     <div class="foryou-list">
       <div class="foryou-card reveal reveal-left" data-delay="1">
-        <div class="ic">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>
-        </div>
         <div>
-          <h3>マッチングアプリで疲れてしまった方</h3>
-          <p>「真剣な相手に出会えない」「やり取りだけで終わる」――そんな経験を重ねた方ほど、当相談所が力になれます。<strong>代表自身が5年間アプリで悩み抜いた当事者</strong>だからこそ、つまずきポイントを先回りしてサポート。</p>
+          <h3>アプリを続けるか迷っている人</h3>
+          <p>アプリをやめる必要はありません。併用もできます。疲れた理由を整理して、結婚相談所で何が変わるのかを、無料相談で確認できます。</p>
         </div>
       </div>
       <div class="foryou-card reveal reveal-right" data-delay="2">
-        <div class="ic">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="16" cy="10" r="2.5"/><path d="M14 20c0-2.4 2-4 4.5-4S22 17.6 22 20"/></svg>
-        </div>
         <div>
-          <h3>同世代の男性からアドバイスを求めている方</h3>
-          <p>代表カウンセラーは20〜30代を婚活で歩んだ当事者。目線の近い同世代だからこそ言える言葉で、<strong>出会いから成婚まで伴走</strong>します。</p>
+          <h3>同世代の男性の本音が聞きたい人</h3>
+          <p>代表は30代・既婚で、アプリ婚活を5年経験しています。男性側がプロフィールやお見合いをどう見ているかも含めて話します。</p>
         </div>
       </div>
       <div class="foryou-card reveal reveal-left" data-delay="3">
-        <div class="ic">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/><path d="M9 7l2 2 4-4" stroke="currentColor" fill="none"/></svg>
-        </div>
         <div>
-          <h3>自己成長を通じて、理想の出会いを叶えたい方</h3>
-          <p>「自分を変えて、成長したい」と思うあなたを、内面・外見の両面からサポート。成長した自分を好きになり、自然体で理想の方と出会える状態を一緒に作ります。代表のフィジーク経験を活かした独自の<strong>「ボディメイク相談」</strong>で、外見からの自信づくりまで後押しします。</p>
+          <h3>婚活と一緒に体も変えたい人</h3>
+          <p>プレミアムプラン限定で、ボディメイク相談ができます。代表は体脂肪率20%から5%まで減らした経験があります。無料相談では、自己分析シートを全員に渡しています。</p>
         </div>
       </div>
     </div>
@@ -1655,7 +1670,7 @@
   <!-- COUNSELOR -->
   <section id="counselor" class="counselor" data-screen-label="03 Counselor">
     <div class="wrap">
-      <h2 class="section-title reveal">代表カウンセラーの想い</h2>
+      <h2 class="section-title reveal">代表の西川について</h2>
     </div>
     <div class="counselor-photo reveal reveal-scale">
       <picture class="cp-layer cp-base"><source srcset="assets/counselor.webp" type="image/webp" /><img src="assets/counselor.png" alt="代表カウンセラー 西川" width="404" height="470" loading="lazy" decoding="async" /></picture>
@@ -1666,13 +1681,13 @@
       <div class="name-jp">西川</div>
     </div>
 
-    <p class="counselor-quote reveal">「迷い、悩んだ <span class="accent">5年間</span>。<br>だからこそ、<br>あなたの気持ちが分かります。」</p>
+    <p class="counselor-quote reveal">アプリ婚活、<span class="accent">5年</span>かかりました。</p>
 
     <div class="counselor-body reveal" data-delay="1">
-      <p>はじめまして、EN BLOOM SUN代表・西川です。私自身、<strong>マッチングアプリを5年間使い</strong>、多くの出会いと別れを経て、ようやく今の妻と結婚できました。</p>
-      <p>その過程で痛感したのは、「婚活は、<strong>自分を知ることや自己成長することが大事</strong>」ということ。プロフィールの整え方、相手選びの軸、初対面での振る舞い、関係を深めるコミュニケーション――そのひとつひとつに、私自身が失敗から学んだ実感があります。</p>
-      <p>当相談所では、代表・西川がマッチングアプリでの経験と、同世代に近い視点で、<strong>出会いから交際・成婚まで一貫して伴走</strong>します。オンラインで完結できるので、全国どこからでもご相談可能です。</p>
-      <p>無理に背伸びをせず、<strong>自然体のあなたで幸せに向かう</strong>。その伴走者になれたら幸いです。</p>
+      <p>はじめまして、EN BLOOM SUN代表の西川です。マッチングアプリを5年間使って、今の妻と結婚しました。遠回りした分、どこでつまずくかはよく分かります。</p>
+      <p>相談で多いのは、プロフィール写真の選び方と、相手選びの軸が決まらないことです。無料相談では自己分析シートを使って、その2つを一緒に整理します。</p>
+      <p>普段はIT企業に勤めていて、相談は夜の時間帯に受けています。品川区大井を拠点に、全国オンラインと対面の両方に対応しています。</p>
+      <p>入会を決める前に、まず話だけ聞きに来てもらって大丈夫です。</p>
     </div>
 
     <div class="profile-table reveal">
@@ -1693,7 +1708,7 @@
   <!-- REVIEWS -->
   <section id="reviews" class="reviews" data-screen-label="03b Reviews">
     <div class="wrap">
-      <h2 class="section-title reveal">ご相談者さまの声</h2>
+      <h2 class="section-title reveal">IBJに寄せられたクチコミ</h2>
       <div class="reviews-summary reveal">
         <div class="reviews-stars" aria-hidden="true">★★★★★</div>
         <p class="reviews-score">IBJクチコミ平均 <strong>5.0</strong>（6件）</p>
@@ -1737,6 +1752,7 @@
   <section id="pricing" class="pricing" data-screen-label="04 Pricing">
     <div class="wrap">
       <h2 class="section-title reveal">料金プラン</h2>
+      <p class="lead reveal" data-delay="1">月額5,500円から。お見合い料と活動サポート費は0円です。</p>
     </div>
     <div class="price-table-wrap reveal reveal-scale">
       <table class="price-table">
@@ -1858,49 +1874,49 @@
   <!-- FLOW -->
   <section id="flow" class="flow" data-screen-label="05 Flow">
     <div class="wrap">
-      <h2 class="section-title reveal">ご入会から成婚までの流れ</h2>
+      <h2 class="section-title reveal">入会から成婚までの流れ</h2>
     </div>
     <div class="steps">
       <div class="step reveal reveal-left">
         <div class="badge"><span class="lbl">手順</span><span class="n">01</span></div>
         <div>
-          <h3>無料カウンセリング</h3>
-          <p>オンラインまたは対面で、今のお悩みや結婚への想いを伺います。</p>
+          <h3>無料カウンセリング（60分）</h3>
+          <p>公式LINEから予約します。自己分析シートを渡します。入会を決める場ではありません。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="1">
         <div class="badge"><span class="lbl">手順</span><span class="n">02</span></div>
         <div>
-          <h3>ご入会・プロフィール作成</h3>
-          <p>あなたの魅力伝わるプロフィールを一緒に作り込みます。</p>
+          <h3>入会・プロフィール作成</h3>
+          <p>写真と自己紹介文を一緒に見直します。添削はプレミアムが無制限、その他は初回のみです。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="2">
         <div class="badge"><span class="lbl">手順</span><span class="n">03</span></div>
         <div>
-          <h3>お相手紹介・お見合い</h3>
-          <p>価値観の合う方をご紹介。お見合いの日程調整・場所設定まで代行します。</p>
+          <h3>お見合い</h3>
+          <p>IBJの会員へ申込みをし、プランに応じて紹介もします。日程調整と場所の設定は代表が代行します。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="3">
         <div class="badge"><span class="lbl">手順</span><span class="n">04</span></div>
         <div>
-          <h3>仮交際スタート</h3>
-          <p>不安や悩みをフォロー。デート前後のアドバイス・フィードバックで、お相手との関係を深めます。</p>
+          <h3>仮交際</h3>
+          <p>デートの前後に面談で振り返ります。スタンダードとプレミアムではLINE相談もできます。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="4">
         <div class="badge"><span class="lbl">手順</span><span class="n">05</span></div>
         <div>
           <h3>真剣交際・プロポーズ</h3>
-          <p>結婚を前提とした真剣交際へ。プロポーズまでサポート。</p>
+          <p>結婚の意思確認から、プロポーズの準備まで相談できます。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="5">
         <div class="badge"><span class="lbl">手順</span><span class="n">06</span></div>
         <div>
-          <h3>ご成婚</h3>
-          <p>新しい人生のスタートを、お祝いします。ご成婚後のご相談も可能です◎</p>
+          <h3>成婚</h3>
+          <p>成婚料は220,000円です。成婚後の相談も受け付けています。</p>
         </div>
       </div>
     </div>
@@ -1970,8 +1986,8 @@
   <!-- CTA -->
   <section id="cta" class="cta-line" data-screen-label="07 CTA">
     <div class="wrap">
-      <h2>まずは <span class="accent">LINE</span> で<br>気軽にご相談ください</h2>
-      <p>LINE友だち追加で、初回カウンセリングのご予約を承ります。</p>
+      <h2>相談は公式<span class="accent">LINE</span>から</h2>
+      <p>初回60分無料。自己分析シート付きです。</p>
     </div>
     <div class="line-card reveal reveal-scale" data-delay="1">
       <div class="qr" aria-label="LINE QRコード">
@@ -1981,7 +1997,7 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.84 2 10.55c0 3.04 2.05 5.7 5.13 7.18-.23.86-.82 3.1-.94 3.59-.15.62.23.62.48.45.2-.13 3.21-2.18 4.51-3.06.27.04.55.07.82.07 5.52 0 10-3.84 10-8.55C22 5.84 17.52 2 12 2z"/></svg>
         <span class="lbl">LINEで無料相談する<small>友だち追加で初回カウンセリング無料</small></span>
       </a>
-      <p class="line-reassurance"><strong>相談だけでも大丈夫です。</strong><br>無理な勧誘はありませんので、今のお悩みを気軽にお送りください。</p>
+      <p class="line-reassurance"><strong>相談だけでも大丈夫です。</strong><br>無理な勧誘はありません。</p>
       <div class="perks">
         <span class="perk">初回カウンセリング無料</span>
         <span class="perk">全国オンライン対応</span>
@@ -2111,9 +2127,9 @@
     </div>
     <ul class="rail-nav" id="rail-nav">
       <li><a href="#fv"        data-target=".fv"        ><span class="nm">01</span><span class="nv"><span class="ja">トップ</span></span></a></li>
-      <li><a href="#problem"   data-target=".problem"   ><span class="nm">02</span><span class="nv"><span class="ja">お悩み</span></span></a></li>
-      <li><a href="#foryou"    data-target=".foryou"    ><span class="nm">03</span><span class="nv"><span class="ja">こんな方へ</span></span></a></li>
-      <li><a href="#counselor" data-target=".counselor" ><span class="nm">04</span><span class="nv"><span class="ja">代表の想い</span></span></a></li>
+      <li><a href="#problem"   data-target=".problem"   ><span class="nm">02</span><span class="nv"><span class="ja">よく聞く声</span></span></a></li>
+      <li><a href="#foryou"    data-target=".foryou"    ><span class="nm">03</span><span class="nv"><span class="ja">相談に来る人</span></span></a></li>
+      <li><a href="#counselor" data-target=".counselor" ><span class="nm">04</span><span class="nv"><span class="ja">代表について</span></span></a></li>
       <li><a href="#pricing"   data-target=".pricing"   ><span class="nm">05</span><span class="nv"><span class="ja">料金プラン</span></span></a></li>
       <li><a href="#flow"      data-target=".flow"      ><span class="nm">06</span><span class="nv"><span class="ja">成婚までの流れ</span></span></a></li>
       <li><a href="#faq"       data-target=".faq"       ><span class="nm">07</span><span class="nv"><span class="ja">よくある質問</span></span></a></li>
