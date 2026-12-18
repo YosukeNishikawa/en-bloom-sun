@@ -21,7 +21,7 @@
 <meta name="geo.placename" content="東京都品川区大井" />
 <link rel="canonical" href="https://enbloomsun.com/" />
 <link rel="alternate" type="text/plain" href="https://enbloomsun.com/llms.txt" title="LLM-readable summary for EN BLOOM SUN" />
-<meta name="theme-color" content="#6E8E5C" />
+<meta name="theme-color" content="#0017c1" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
@@ -1372,10 +1372,55 @@
     .fv h1{font-size:clamp(32px, 6.2vw, 44px)}
   }
 
+
+  /* ===== v3: デジタル庁デザインシステム参考 ===== */
+  :root, :root[data-mood], :root[data-voice], :root[data-rhythm]{
+    --bg:#ffffff; --bg-soft:#f2f2f2; --cream:#f7f7f7;
+    --ink:#1a1a1a; --ink-2:#333333; --muted:#595959;
+    --line:#949494; --line-2:#d9d9d9;
+    --accent:#0017c1; --accent-soft:#d9e2f5; --gold:#00118f; --leaf:#c7d2e8;
+    --white:#ffffff; --surface-featured:#eef2fb; --surface-featured-soft:#f7f9fd;
+    --cta-dark:#00118f; --footer-bg:#1a1a1a; --footer-text:#ffffff;
+    --shadow-sm:none; --shadow-md:none;
+    --serif:"Noto Sans JP",-apple-system,system-ui,sans-serif;
+    --sans:"Noto Sans JP",-apple-system,system-ui,sans-serif;
+    --latin:"Noto Sans JP",-apple-system,system-ui,sans-serif;
+    --display-weight:700; --display-tracking:0;
+    --pad-section:64px; --pad-section-lg:80px; --body-scale:1;
+  }
+  html,body{font-size:17px;line-height:1.7;letter-spacing:0}
+  body{background:#fff}
+  .stage{background:#fff}
+  .page{background:#fff;box-shadow:none;border-left:1px solid #d9d9d9;border-right:1px solid #d9d9d9}
+  .rail{background:#f2f2f2}
+  .rail-card,.rail-nav a.is-active{box-shadow:none;border-radius:8px}
+  .fv{background:#fff}
+  .canopy,.canopy-2,.wash,.sunrays,.glint,.bokeh,.leaf-bg{display:none!important}
+  .eyebrow{font-style:normal;font-weight:700;color:#00118f;letter-spacing:.08em;font-size:14px}
+  .eyebrow::after{background:#0017c1;width:48px;height:3px}
+  .section-title{letter-spacing:0;line-height:1.5}
+  .section-title small{font-style:normal;color:#00118f;letter-spacing:.08em}
+  a{color:#00118f;text-underline-offset:3px}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid #0017c1!important;outline-offset:3px}
+  button,.menu-btn,.sticky-btn,.line-cta,.cta-dark,.social-link{min-height:48px}
+  .menu-btn{min-width:48px}
+  .sticky-bottom{background:#fff;border-top:1px solid #949494;box-shadow:none}
+  .sticky-btn{background:#0017c1;box-shadow:none;border-radius:8px;font-size:16px}
+  .sticky-web{color:#00118f}
+  footer{background:#1a1a1a}
+  footer .copy{color:#d9d9d9;letter-spacing:.04em}
+  *{border-radius:8px}
+  img{border-radius:8px}
+  .skip-link{position:absolute;left:16px;top:-64px;z-index:200;background:#0017c1;color:#fff;padding:12px 24px;font-weight:700}
+  .skip-link:focus{top:16px;color:#fff}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へ移動</a>
 
 <div class="stage">
 
@@ -1445,7 +1490,7 @@
     </div>
   </aside>
 
-  <main>
+  <main id="main">
   <!-- FV -->
   <section id="fv" class="fv" data-screen-label="FV">
     <div class="fv-bg" aria-hidden="true">
