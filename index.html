@@ -1262,7 +1262,8 @@
   .fv-photo{margin-top:22px}
   /* 4 reviews */
   .review-carousel{margin-top:26px}
-  .review-cards{align-items:flex-start;overflow-y:hidden;padding-bottom:8px;transition:height .3s ease}
+  .review-cards{align-items:flex-start;overflow-y:hidden;padding-bottom:8px;scroll-padding:0;overscroll-behavior-x:contain}
+  .review-card{scroll-snap-stop:always}
   .review-card .item-thumb{width:100%;height:96px;margin-bottom:14px}
   .review-card .item-thumb img{object-position:center 68%}
   .review-nav{align-items:center;margin-top:2px}
@@ -1608,7 +1609,7 @@
         <figcaption><span class="rname">R.さん</span><span class="rmeta">6ヵ月前</span></figcaption>
       </figure>
     </div>
-    <div class="review-nav"><button type="button" aria-label="前のクチコミ" onclick="const c=document.getElementById('reviewCards');c.scrollBy({left:-c.clientWidth,behavior:'smooth'})">‹</button><div class="review-dots" id="reviewDots" aria-label="クチコミの位置"></div><button type="button" aria-label="次のクチコミ" onclick="const c=document.getElementById('reviewCards');c.scrollBy({left:c.clientWidth,behavior:'smooth'})">›</button></div>
+    <div class="review-nav"><button type="button" id="reviewPrev" aria-label="前のクチコミ">‹</button><div class="review-dots" id="reviewDots" aria-label="クチコミの位置"></div><button type="button" id="reviewNext" aria-label="次のクチコミ">›</button></div>
     </div>
     <p class="reviews-more reveal"><a href="https://www.ibjapan.com/area/tokyo/45646/" target="_blank" rel="noopener">IBJ掲載ページでクチコミを見る</a></p>
   </section>
@@ -1915,7 +1916,7 @@
     <div class="footer-local">
       <p><strong>結婚相談所 EN BLOOM SUN</strong></p>
       <p>所在地：東京都品川区大井（大井町エリア）｜対応エリア：品川区・戸越・西大井周辺の対面相談、全国オンライン対応</p>
-      <p>営業時間：平日 21:00〜23:00／土日 20:00〜23:00｜お問い合わせ：<a href="https://lin.ee/Nhd2rTP" target="_blank" rel="noopener noreferrer">公式LINE</a>｜<a href="/shinagawa/">品川区・大井町の結婚相談所</a></p>
+      <p>営業時間：平日 21:00〜23:00／土日 20:00〜23:00｜<span class="nowrap">お問い合わせ：<a href="https://lin.ee/Nhd2rTP" target="_blank" rel="noopener noreferrer">公式LINE</a></span>｜<span class="nowrap"><a href="/shinagawa/">品川区・大井町の結婚相談所</a></span></p>
     </div>
     <div class="legal-links">
       <a href="/privacy.html#privacy">プライバシーポリシー</a>
@@ -2233,37 +2234,98 @@
     window.addEventListener('resize', () => { measure(); setActive(); });
   })();
 
-  // Review carousel: dots + container height follows the visible card,
-  // so short reviews do not leave a large blank area above the nav.
+  // Review carousel: move to each card's exact snap position. The
+  // container height follows the scroll position between adjacent cards,
+  // so short reviews leave no blank area and the nav does not jump late.
   (function(){
     const cardsEl=document.getElementById('reviewCards');
     const dotsEl=document.getElementById('reviewDots');
-    if(!cardsEl||!dotsEl)return;
+    const prevEl=document.getElementById('reviewPrev');
+    const nextEl=document.getElementById('reviewNext');
+    if(!cardsEl||!dotsEl||!prevEl||!nextEl)return;
     const cards=[...cardsEl.querySelectorAll('.review-card')];
+    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let targets=[];
+    let heights=[];
+    let activeIndex=0;
+    let desiredIndex=null;
+    let ticking=false;
+    let lastWidth=cardsEl.clientWidth;
+
+    const measure=()=>{
+      const style=getComputedStyle(cardsEl);
+      const paddingLeft=parseFloat(style.paddingLeft)||0;
+      const paddingY=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
+      const containerLeft=cardsEl.getBoundingClientRect().left;
+      targets=cards.map(card=>Math.max(0,card.getBoundingClientRect().left-containerLeft+cardsEl.scrollLeft-paddingLeft));
+      heights=cards.map(card=>card.getBoundingClientRect().height+paddingY);
+    };
+    const nearestIndex=()=>{
+      let nearest=0,best=Infinity;
+      targets.forEach((target,i)=>{
+        const d=Math.abs(target-cardsEl.scrollLeft);
+        if(d<best){best=d;nearest=i;}
+      });
+      return nearest;
+    };
+    const heightAt=(x)=>{
+      if(x<=targets[0])return heights[0];
+      const last=targets.length-1;
+      if(x>=targets[last])return heights[last];
+      let i=0;
+      while(i<last-1&&x>targets[i+1])i++;
+      const span=targets[i+1]-targets[i];
+      const ratio=span>0?(x-targets[i])/span:0;
+      return heights[i]+(heights[i+1]-heights[i])*ratio;
+    };
+    const update=()=>{
+      if(desiredIndex!==null&&Math.abs(cardsEl.scrollLeft-targets[desiredIndex])<1)desiredIndex=null;
+      activeIndex=desiredIndex!==null?desiredIndex:nearestIndex();
+      dots.forEach((b,i)=>b.setAttribute('aria-current',i===activeIndex?'true':'false'));
+      cardsEl.style.height=heightAt(cardsEl.scrollLeft)+'px';
+      ticking=false;
+    };
+    const requestUpdate=()=>{
+      if(!ticking){ticking=true;requestAnimationFrame(update);}
+    };
+    const goTo=(index)=>{
+      const nextIndex=Math.max(0,Math.min(cards.length-1,index));
+      desiredIndex=nextIndex;
+      activeIndex=nextIndex;
+      dots.forEach((b,i)=>b.setAttribute('aria-current',i===activeIndex?'true':'false'));
+      cardsEl.scrollTo({left:targets[nextIndex],behavior:reducedMotion.matches?'auto':'smooth'});
+      requestUpdate();
+    };
     const dots=cards.map((card,i)=>{
       const b=document.createElement('button');
       b.type='button';
       b.setAttribute('aria-label',(i+1)+'件目のクチコミ');
-      b.addEventListener('click',()=>cardsEl.scrollTo({left:card.offsetLeft-cardsEl.offsetLeft,behavior:'smooth'}));
+      b.addEventListener('click',()=>goTo(i));
       dotsEl.appendChild(b);
       return b;
     });
-    let ticking=false;
-    const update=()=>{
-      const center=cardsEl.scrollLeft+cardsEl.clientWidth/2;
-      let active=0,best=Infinity;
-      cards.forEach((card,i)=>{
-        const c=card.offsetLeft-cardsEl.offsetLeft+card.offsetWidth/2;
-        const d=Math.abs(c-center);
-        if(d<best){best=d;active=i;}
-      });
-      dots.forEach((b,i)=>b.setAttribute('aria-current',i===active?'true':'false'));
-      cardsEl.style.height=(cards[active].offsetHeight+12)+'px';
-      ticking=false;
-    };
-    cardsEl.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
-    window.addEventListener('resize',update);
-    window.addEventListener('load',update);
+    prevEl.addEventListener('click',()=>goTo((desiredIndex!==null?desiredIndex:nearestIndex())-1));
+    nextEl.addEventListener('click',()=>goTo((desiredIndex!==null?desiredIndex:nearestIndex())+1));
+    cardsEl.addEventListener('scroll',requestUpdate,{passive:true});
+    cardsEl.addEventListener('scrollend',()=>{desiredIndex=null;requestUpdate();});
+    ['pointerdown','touchstart','wheel'].forEach(type=>cardsEl.addEventListener(type,()=>{desiredIndex=null;},{passive:true}));
+    window.addEventListener('resize',()=>{
+      const width=cardsEl.clientWidth;
+      const keepIndex=desiredIndex!==null?desiredIndex:nearestIndex();
+      measure();
+      if(width!==lastWidth){
+        lastWidth=width;
+        desiredIndex=null;
+        cardsEl.scrollTo({left:targets[keepIndex],behavior:'auto'});
+      }
+      requestUpdate();
+    });
+    window.addEventListener('load',()=>{measure();requestUpdate();});
+    if('ResizeObserver' in window){
+      const ro=new ResizeObserver(()=>{measure();requestUpdate();});
+      cards.forEach(card=>ro.observe(card));
+    }
+    measure();
     requestAnimationFrame(update);
   })();
 
