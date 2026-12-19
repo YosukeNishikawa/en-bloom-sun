@@ -191,10 +191,42 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "無料相談では何を相談できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "婚活の現状、アプリの悩み、料金、入会後の進め方などを60分無料で相談できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "料金はいくらですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "月額はライト5,500円、スタンダード11,000円、プレミアム22,000円。入会金／登録料99,000円、成婚料220,000円（すべて税込）です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "20代でも入会できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。対象は20代〜30代前半です。"
+      }
+    },
+    {
+      "@type": "Question",
       "name": "本当にオンラインで成婚まで進められますか？",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "はい。全国オンラインで進められます。対面相談も可能です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "無料相談や入会のお申し込みはどこからできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "公式LINEからのみ受け付けています。友だち追加してメッセージをお送りください。初回60分は無料です。"
       }
     },
     {
@@ -231,30 +263,6 @@
     },
     {
       "@type": "Question",
-      "name": "無料相談では何を相談できますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "婚活の現状、アプリの悩み、料金、入会後の進め方などを60分無料で相談できます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "料金はいくらですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "月額はライト5,500円、スタンダード11,000円、プレミアム22,000円。入会金／登録料99,000円、成婚料220,000円（すべて税込）です。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "20代でも入会できますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい。対象は20代〜30代前半です。"
-      }
-    },
-    {
-      "@type": "Question",
       "name": "結婚相談所の総額はいくらかかりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -283,14 +291,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "魅力や結婚の軸を可視化したシートです。初回60分無料カウンセリングで全員に進呈します。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "無料相談や入会のお申し込みはどこからできますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "公式LINEからのみ受け付けています。友だち追加してメッセージをお送りください。初回60分は無料です。"
       }
     }
   ]
@@ -919,6 +919,13 @@
   .faq-a::before{content:"回答";font-family:var(--sans);font-weight:700;color:var(--gold);font-size:13px;display:block;margin:18px 0 8px;line-height:1.6}
   .faq-item.open .faq-a{display:block}
   .faq-item.open .faq-q .chev{transform:rotate(225deg);margin-top:9px}
+  .faq-more{display:contents}
+  .faq-more[hidden]{display:none}
+  .faq-more-wrap{text-align:center;margin-top:20px}
+  .faq-more-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--accent);background:var(--white);border:1px solid var(--accent-soft);border-radius:999px;padding:12px 30px;cursor:pointer;letter-spacing:.04em}
+  .faq-more-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .faq-more-btn .chev{width:10px;height:10px;border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(45deg);transition:transform .3s;flex:none;margin-top:-4px}
+  .faq-more-btn[aria-expanded="true"] .chev{transform:rotate(225deg);margin-top:4px}
 
   /* ---------- CTA (LINE) ---------- */
   .cta-line{padding:var(--pad-section-lg) 0 calc(var(--pad-section-lg) + 20px);background:var(--bg);position:relative;text-align:center}
@@ -1670,26 +1677,6 @@
       <h2 class="section-title reveal">よくあるご質問</h2>
     </div>
     <div class="faqs">
-      <div class="faq-item open">
-        <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a1">本当にオンラインで成婚まで進められますか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a1" role="region">はい。全国オンラインで進められます。<strong>対面相談も可能</strong>です。</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2">加盟している連盟・データベースは？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a2" role="region"><strong>IBJ（日本結婚相談所連盟）の正規加盟店</strong>です。独身証明・収入証明済みの会員データベースからご紹介します。</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3">途中で退会することはできますか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a3" role="region">退会・休会・返金等の条件は、契約締結前に書面または電磁的方法でご説明します。契約後は、契約書・重要事項説明および規約に定める条件に従います。</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a8">結婚相談所はマッチングアプリと併用してもよいですか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a8" role="region">はい、併用できます。</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5">「ボディメイク相談」とは何ですか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a5" role="region"><strong>プレミアムプラン限定</strong>です。フィジーク出場経験のある代表が、<strong>体脂肪率20%→5%</strong>の経験をもとに食事とトレーニングを提案します。</div>
-      </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a10">無料相談では何を相談できますか？<span class="chev" aria-hidden="true"></span></button>
         <div class="faq-a" id="faq-a10" role="region">婚活の現状、アプリの悩み、料金、入会後の進め方などを60分無料で相談できます。</div>
@@ -1702,27 +1689,53 @@
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a12">20代でも入会できますか？<span class="chev" aria-hidden="true"></span></button>
         <div class="faq-a" id="faq-a12" role="region">はい。対象は<strong>20代〜30代前半</strong>です。</div>
       </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a13">結婚相談所の総額はいくらかかりますか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a13" role="region">スタンダードで<strong>3か月132,000円、6か月165,000円、12か月231,000円</strong>（入会金込み・税込）。成婚時は別途220,000円です。</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a14">大井町で対面相談できますか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a14" role="region">はい。<strong>品川区大井</strong>で対面相談ができます。全国オンラインにも対応しています。</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a15">マッチングアプリと結婚相談所は何が違いますか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a15" role="region">独身証明などを確認した相手とお見合いを組み、代表が伴走します。<strong>アプリ婚活に疲れた方</strong>にも向いています。</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a16">自己分析シートとは何ですか？<span class="chev" aria-hidden="true"></span></button>
-        <div class="faq-a" id="faq-a16" role="region">魅力や結婚の軸を可視化したシートです。初回60分無料カウンセリングで<strong>全員に進呈</strong>します。</div>
+      <div class="faq-item open">
+        <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a1">本当にオンラインで成婚まで進められますか？<span class="chev" aria-hidden="true"></span></button>
+        <div class="faq-a" id="faq-a1" role="region">はい。全国オンラインで進められます。<strong>対面相談も可能</strong>です。</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a7">無料相談や入会のお申し込みはどこからできますか？<span class="chev" aria-hidden="true"></span></button>
         <div class="faq-a" id="faq-a7" role="region"><strong>公式LINEからのみ</strong>受け付けています。友だち追加してメッセージをお送りください。<strong>初回60分は無料</strong>です。</div>
       </div>
+      <div class="faq-more" id="faq-more" hidden>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2">加盟している連盟・データベースは？<span class="chev" aria-hidden="true"></span></button>
+          <div class="faq-a" id="faq-a2" role="region"><strong>IBJ（日本結婚相談所連盟）の正規加盟店</strong>です。独身証明・収入証明済みの会員データベースからご紹介します。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3">途中で退会することはできますか？<span class="chev" aria-hidden="true"></span></button>
+          <div class="faq-a" id="faq-a3" role="region">退会・休会・返金等の条件は、契約締結前に書面または電磁的方法でご説明します。契約後は、契約書・重要事項説明および規約に定める条件に従います。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a8">結婚相談所はマッチングアプリと併用してもよいですか？<span class="chev" aria-hidden="true"></span></button>
+          <div class="faq-a" id="faq-a8" role="region">はい、併用できます。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5">「ボディメイク相談」とは何ですか？<span class="chev" aria-hidden="true"></span></button>
+          <div class="faq-a" id="faq-a5" role="region"><strong>プレミアムプラン限定</strong>です。フィジーク出場経験のある代表が、<strong>体脂肪率20%→5%</strong>の経験をもとに食事とトレーニングを提案します。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a13">結婚相談所の総額はいくらかかりますか？<span class="chev" aria-hidden="true"></span></button>
+          <div class="faq-a" id="faq-a13" role="region">スタンダードで<strong>3か月132,000円、6か月165,000円、12か月231,000円</strong>（入会金込み・税込）。成婚時は別途220,000円です。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a14">大井町で対面相談できますか？<span class="chev" aria-hidden="true"></span></button>
+          <div class="faq-a" id="faq-a14" role="region">はい。<strong>品川区大井</strong>で対面相談ができます。全国オンラインにも対応しています。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a15">マッチングアプリと結婚相談所は何が違いますか？<span class="chev" aria-hidden="true"></span></button>
+          <div class="faq-a" id="faq-a15" role="region">独身証明などを確認した相手とお見合いを組み、代表が伴走します。<strong>アプリ婚活に疲れた方</strong>にも向いています。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a16">自己分析シートとは何ですか？<span class="chev" aria-hidden="true"></span></button>
+          <div class="faq-a" id="faq-a16" role="region">魅力や結婚の軸を可視化したシートです。初回60分無料カウンセリングで<strong>全員に進呈</strong>します。</div>
+        </div>
+      </div>
     </div>
+    <div class="faq-more-wrap">
+      <button class="faq-more-btn" type="button" aria-expanded="false" aria-controls="faq-more"><span class="faq-more-label">もっと見る</span><span class="chev" aria-hidden="true"></span></button>
+    </div>
+    <noscript><style>.faq-more[hidden]{display:contents}.faq-more-wrap{display:none}</style></noscript>
   </section>
 
   <!-- CTA -->
@@ -1886,6 +1899,17 @@
       q.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
+
+  const faqMoreBtn=document.querySelector('.faq-more-btn');
+  const faqMore=document.getElementById('faq-more');
+  if(faqMoreBtn && faqMore){
+    faqMoreBtn.addEventListener('click',()=>{
+      const willShow=faqMore.hidden;
+      faqMore.hidden=!willShow;
+      faqMoreBtn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+      faqMoreBtn.querySelector('.faq-more-label').textContent=willShow ? '閉じる' : 'もっと見る';
+    });
+  }
 
   // LINE CTA click tracking hooks for GA4 / GTM.
   document.querySelectorAll('[data-line-cta]').forEach((link)=>{
