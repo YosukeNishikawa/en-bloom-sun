@@ -250,6 +250,23 @@
   .sticky-btn .lbl small{font-size:10.5px;font-weight:500;opacity:.92}
   body{padding-bottom:84px}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.sticky-bottom{transition:none}}
+
+  /* 2026-12-19 screenshot review fixes (item 6 header translucency untouched) */
+  .nowrap{white-space:nowrap}
+  html{scroll-padding-bottom:96px}
+  h1,h2{word-break:keep-all;overflow-wrap:normal;text-wrap:balance}
+  .brand img{background:var(--cream);border:1px solid var(--md-outline-variant);border-radius:12px;padding:3px;width:44px;height:44px}
+  .price-table th{width:34%}
+  .price-table th,.price-table td{padding:11px 10px}
+  @media (max-width:560px){
+    .price-table{font-size:13.5px}
+    .price-table th{width:36%}
+    .price-table th,.price-table td{padding:10px 8px}
+  }
+  @media (min-width:720px){
+    .sticky-bottom{display:none}
+    body{padding-bottom:28px}
+  }
 </style>
 </head>
 <body>
@@ -296,7 +313,7 @@
       </div>
 
       <section aria-labelledby="access-title">
-        <h2 id="access-title">大井町・戸越・西大井からの相談</h2>
+        <h2 id="access-title">大井町・戸越・西大井<wbr>からの相談</h2>
         <p>相談窓口は公式LINEのみです。対面の場所と日時はLINEで調整します。</p>
         <ul class="station-list">
           <li><b>大井町駅</b><span>JR京浜東北線、東急大井町線、りんかい線</span></li>
@@ -326,7 +343,7 @@
         <p>お見合い料と活動サポート費は0円です。<a href="/#pricing">料金プラン</a>／<a href="/#flow">成婚までの流れ</a></p>
         <table class="price-table">
           <tr><th scope="row">入会金／登録料</th><td>99,000円（全プラン共通・税込）</td></tr>
-          <tr><th scope="row">月額</th><td>ライト5,500円／スタンダード11,000円／プレミアム22,000円（税込）</td></tr>
+          <tr><th scope="row">月額</th><td><span class="nowrap">ライト5,500円</span>／<span class="nowrap">スタンダード11,000円</span>／<span class="nowrap">プレミアム22,000円</span>（税込）</td></tr>
           <tr><th scope="row">成婚料</th><td>220,000円（成婚時のみ・税込）</td></tr>
           <tr><th scope="row">初回相談</th><td>60分無料（自己分析シート付き）</td></tr>
         </table>
@@ -403,7 +420,7 @@
     new IntersectionObserver(es=>{pastHero=es[0].boundingClientRect.bottom<0;update();}).observe(hero);
     const seen=new Set();
     const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));nearEnd=seen.size>0;update();});
-    document.querySelectorAll('.cta-card,footer').forEach(el=>io.observe(el));
+    document.querySelectorAll('.line-btn,.cta-card,footer').forEach(el=>io.observe(el));
   })();
   document.querySelectorAll('[data-line-cta]').forEach((link)=>{
     link.addEventListener('click', ()=>{
