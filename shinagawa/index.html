@@ -237,7 +237,19 @@
     body{padding:28px 16px}
     .page{max-width:980px;margin:0 auto;border:1px solid var(--md-outline-variant);border-radius:var(--md-shape-lg);overflow:hidden}
   }
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  .booking-steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 4px;padding:0;list-style:none;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .booking-steps li{background:var(--md-surface-container-lowest);border-radius:var(--md-shape-full);padding:7px 14px}
+  .context-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .context-links a{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid var(--accent-soft);background:var(--md-surface-container-lowest);border-radius:var(--md-shape-full);color:var(--md-primary);font-size:13px;font-weight:700;text-decoration:none}
+  .context-links a:hover{background:var(--md-secondary-container)}
+  .sticky-bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--md-surface-container);border-top:1px solid var(--md-outline-variant);transition:transform .35s ease,visibility .35s ease}
+  .sticky-bottom.is-hidden{transform:translateY(110%);visibility:hidden;pointer-events:none}
+  .sticky-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#047A33;color:#fff;text-decoration:none;border-radius:var(--md-shape-full);padding:12px 20px;font-weight:700;min-height:52px}
+  .sticky-btn svg{width:20px;height:20px;flex:none}
+  .sticky-btn .lbl{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+  .sticky-btn .lbl small{font-size:10.5px;font-weight:500;opacity:.92}
+  body{padding-bottom:84px}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.sticky-bottom{transition:none}}
 </style>
 </head>
 <body>
@@ -273,7 +285,7 @@
           </a>
           <a class="top-link" href="/">料金・流れの詳細を見る</a>
         </div>
-        <p class="reassurance">初回60分無料カウンセリングで、自己分析シートを参加者全員に進呈します。</p>
+        <p class="reassurance">友だち追加して希望日時を送るだけ。自己分析シートは参加者全員に進呈、無理な勧誘はありません。</p>
 
         <div class="fact-grid" aria-label="基本情報">
           <dl><dt>所在地</dt><dd>東京都品川区大井<br>（大井町エリア）</dd></dl>
@@ -303,11 +315,17 @@
         <p>代表の西川は30代で、マッチングアプリ婚活5年を経て結婚しました。アプリのやりとりで終わってしまう悩みや、写真・体形への自信のなさも、経験をもとに具体的に相談できます。ボディメイク相談はプレミアムプラン限定です。</p>
         <h3>夜の時間に相談できます</h3>
         <p>営業時間は平日21:00〜23:00、土日20:00〜23:00です。仕事の後にオンラインで相談したい方にも合わせやすい時間帯です。</p>
+        <div class="context-links">
+          <a href="/#counselor">代表について</a>
+          <a href="/#reviews">クチコミを見る</a>
+          <a href="https://open.spotify.com/show/0RAWsXK1HIiFsDAf07s80A" target="_blank" rel="noopener noreferrer">ポッドキャストを聴く</a>
+          <a href="https://note.com/enbloomsun" target="_blank" rel="noopener noreferrer">noteで読む</a>
+        </div>
       </section>
 
       <section aria-labelledby="price-title">
         <h2 id="price-title">料金の要点</h2>
-        <p>お見合い料と活動サポート費は0円です。プランごとの面談回数や総額の目安は、<a href="/#pricing">トップページの料金プラン</a>にまとめています。</p>
+        <p>お見合い料と活動サポート費は0円です。プランごとの面談回数や総額の目安は、<a href="/#pricing">トップページの料金プラン</a>にまとめています。入会から成婚までの進め方は<a href="/#flow">流れのページ</a>をご覧ください。</p>
         <table class="price-table">
           <tr><th scope="row">入会金／登録料</th><td>99,000円（全プラン共通・税込）</td></tr>
           <tr><th scope="row">月額</th><td>ライト5,500円／スタンダード11,000円／プレミアム22,000円（税込）</td></tr>
@@ -339,6 +357,11 @@
       <div class="cta-card">
         <h2>相談は公式LINEから</h2>
         <p>初回60分無料。自己分析シート付きで、無理な勧誘はありません。</p>
+        <ol class="booking-steps" aria-label="予約の手順">
+          <li>1. 友だち追加</li>
+          <li>2. 希望日時を送る</li>
+          <li>3. 60分無料相談</li>
+        </ol>
         <div class="cta-row">
           <a class="line-btn" href="https://lin.ee/Nhd2rTP" target="_blank" rel="noopener noreferrer" data-line-cta="shinagawa_bottom">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.84 2 10.55c0 3.04 2.05 5.7 5.13 7.18-.23.86-.82 3.1-.94 3.59-.15.62.23.62.48.45.2-.13 3.21-2.18 4.51-3.06.27.04.55.07.82.07 5.52 0 10-3.84 10-8.55C22 5.84 17.52 2 12 2z"/></svg>
@@ -366,7 +389,24 @@
     </div>
   </footer>
 </div>
+<div class="sticky-bottom is-hidden">
+  <a class="sticky-btn" href="https://lin.ee/Nhd2rTP" target="_blank" rel="noopener noreferrer" data-line-cta="shinagawa_sticky" aria-label="LINEで無料相談する">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.84 2 10.55c0 3.04 2.05 5.7 5.13 7.18-.23.86-.82 3.1-.94 3.59-.15.62.23.62.48.45.2-.13 3.21-2.18 4.51-3.06.27.04.55.07.82.07 5.52 0 10-3.84 10-8.55C22 5.84 17.52 2 12 2z"/></svg>
+    <span class="lbl">LINEで無料相談する<small>初回60分無料・自己分析シート付き</small></span>
+  </a>
+</div>
 <script>
+  (function(){
+    const bar=document.querySelector('.sticky-bottom');
+    const hero=document.querySelector('.hero .line-btn');
+    if(!bar||!hero||!('IntersectionObserver' in window))return;
+    let pastHero=false,nearEnd=false;
+    const update=()=>bar.classList.toggle('is-hidden',!pastHero||nearEnd);
+    new IntersectionObserver(es=>{pastHero=es[0].boundingClientRect.bottom<0;update();}).observe(hero);
+    const seen=new Set();
+    const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));nearEnd=seen.size>0;update();});
+    document.querySelectorAll('.cta-card,footer').forEach(el=>io.observe(el));
+  })();
   document.querySelectorAll('[data-line-cta]').forEach((link)=>{
     link.addEventListener('click', ()=>{
       const location = link.getAttribute('data-line-cta') || 'unknown';

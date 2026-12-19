@@ -1204,6 +1204,19 @@
   .pricing .cta-dark{margin-top:28px}
   @media (prefers-reduced-motion: reduce){.fv-facts{animation:none;opacity:1;transform:none}}
   @media (max-width:360px){.fv-facts{font-size:11.5px}}
+  .context-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 22px 0}
+  .context-links a{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid var(--md-outline);border-radius:var(--md-shape-full);color:var(--md-primary);font-size:13px;font-weight:700;text-decoration:none;background:transparent}
+  .context-links a:hover{background:var(--md-secondary-container)}
+  .context-links-label{margin:30px 22px 0;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .booking-steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 4px;padding:0;list-style:none;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .booking-steps li{background:var(--md-secondary-container);border-radius:var(--md-shape-full);padding:7px 14px}
+  .flow .cta-dark{margin-top:30px}
+  .menu-sub-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0}
+  .menu-sub-links a{display:inline-flex;align-items:center;min-height:48px;font-size:13px;font-weight:700;color:var(--md-primary);text-decoration:none}
+  .rail-sub-link{display:block;margin-top:14px;padding:10px 12px;font-size:12.5px;font-weight:700;color:var(--md-primary);text-decoration:none;border-top:1px solid var(--md-outline-variant)}
+  .rail-sub-link:hover{background:var(--md-secondary-container)}
+  .sticky-btn .lbl{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+  .sticky-btn .lbl small{font-size:10.5px;font-weight:500;opacity:.92}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
@@ -1268,6 +1281,15 @@
         <li><a href="#cta" data-target=".cta-line" ><span class="nm">09</span><span class="nv"><span class="ja">LINE相談</span></span></a></li>
       </ul>
     </div>
+    <div class="menu-drawer-body" style="padding-top:0">
+      <div class="sect">ほかのページ・発信</div>
+      <div class="menu-sub-links">
+        <a href="/shinagawa/">品川区・大井町の結婚相談所</a>
+        <a href="https://note.com/enbloomsun" target="_blank" rel="noopener noreferrer">note</a>
+        <a href="https://open.spotify.com/show/0RAWsXK1HIiFsDAf07s80A" target="_blank" rel="noopener noreferrer">ポッドキャスト</a>
+        <a href="https://www.youtube.com/@ENBLOOMSUN" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
     <div class="menu-drawer-foot">
       <a href="https://lin.ee/Nhd2rTP" class="line-cta" target="_blank" rel="noopener noreferrer" data-line-cta="menu_drawer">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.84 2 10.55c0 3.04 2.05 5.7 5.13 7.18-.23.86-.82 3.1-.94 3.59-.15.62.23.62.48.45.2-.13 3.21-2.18 4.51-3.06.27.04.55.07.82.07 5.52 0 10-3.84 10-8.55C22 5.84 17.52 2 12 2z"/></svg>
@@ -1296,7 +1318,7 @@
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.84 2 10.55c0 3.04 2.05 5.7 5.13 7.18-.23.86-.82 3.1-.94 3.59-.15.62.23.62.48.45.2-.13 3.21-2.18 4.51-3.06.27.04.55.07.82.07 5.52 0 10-3.84 10-8.55C22 5.84 17.52 2 12 2z"/></svg>
       <span class="lbl">LINEで無料相談する<small>初回60分無料・友だち追加で予約</small></span>
     </a>
-    <p class="cta-reassurance">自己分析シート付き。無理な勧誘はありません。</p>
+    <p class="cta-reassurance">友だち追加して希望日時を送るだけ。自己分析シート付き、無理な勧誘はありません。</p>
   </section>
 
   <!-- ANSWER SUMMARY -->
@@ -1420,6 +1442,12 @@
       <dl><dt>性格タイプ</dt><dd>主人公タイプ（ENFJ-A）</dd></dl>
     </div>
 
+    <p class="context-links-label reveal">相談前に、代表の考え方を聞けます</p>
+    <div class="context-links reveal">
+      <a href="https://open.spotify.com/show/0RAWsXK1HIiFsDAf07s80A" target="_blank" rel="noopener noreferrer">ポッドキャストを聴く</a>
+      <a href="https://www.youtube.com/@ENBLOOMSUN" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
+      <a href="https://note.com/enbloomsun" target="_blank" rel="noopener noreferrer">noteで読む</a>
+    </div>
   </section>
 
 
@@ -1571,6 +1599,7 @@
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.84 2 10.55c0 3.04 2.05 5.7 5.13 7.18-.23.86-.82 3.1-.94 3.59-.15.62.23.62.48.45.2-.13 3.21-2.18 4.51-3.06.27.04.55.07.82.07 5.52 0 10-3.84 10-8.55C22 5.84 17.52 2 12 2z"/></svg>
       <span class="lbl">LINEで無料相談する<small>初回60分無料・友だち追加で予約</small></span>
     </a>
+    <p class="cta-reassurance">自己分析シート付き。相談だけでも大丈夫です。</p>
   </section>
 
   <!-- FLOW -->
@@ -1583,7 +1612,7 @@
         <div class="badge"><span class="lbl">手順</span><span class="n">01</span></div>
         <div>
           <h3>無料カウンセリング（60分）</h3>
-          <p>公式LINEで予約。自己分析シートを渡します。</p>
+          <p><a href="https://lin.ee/Nhd2rTP" target="_blank" rel="noopener noreferrer" data-line-cta="flow_step1">公式LINE</a>で希望日時を送って予約。自己分析シートを渡します。</p>
         </div>
       </div>
       <div class="step reveal reveal-left" data-delay="1">
@@ -1622,6 +1651,11 @@
         </div>
       </div>
     </div>
+    <a href="https://lin.ee/Nhd2rTP" class="cta-dark" aria-label="LINEで無料相談する" target="_blank" rel="noopener noreferrer" data-line-cta="flow">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.84 2 10.55c0 3.04 2.05 5.7 5.13 7.18-.23.86-.82 3.1-.94 3.59-.15.62.23.62.48.45.2-.13 3.21-2.18 4.51-3.06.27.04.55.07.82.07 5.52 0 10-3.84 10-8.55C22 5.84 17.52 2 12 2z"/></svg>
+      <span class="lbl">まずは手順01から<small>初回60分無料・平日21時〜／土日20時〜</small></span>
+    </a>
+    <p class="cta-reassurance">自己分析シート付き。無理な勧誘はありません。</p>
   </section>
 
   <!-- FAQ -->
@@ -1691,6 +1725,11 @@
       <h2>相談は公式<span class="accent">LINE</span>から</h2>
     </div>
     <div class="line-card reveal reveal-scale" data-delay="1">
+      <ol class="booking-steps" aria-label="予約の手順">
+        <li>1. 友だち追加</li>
+        <li>2. 希望日時を送る</li>
+        <li>3. 60分無料相談</li>
+      </ol>
       <div class="qr" aria-label="LINE QRコード">
         <img src="assets/qr-line.jpg" alt="LINEの友だち追加QRコード" width="540" height="540" loading="lazy" decoding="async" />
       </div>
@@ -1809,7 +1848,7 @@
   <div class="sticky-bottom">
     <a href="https://lin.ee/Nhd2rTP" class="sticky-btn" aria-label="LINEで無料相談する" target="_blank" rel="noopener noreferrer" data-line-cta="sticky_bottom">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.84 2 10.55c0 3.04 2.05 5.7 5.13 7.18-.23.86-.82 3.1-.94 3.59-.15.62.23.62.48.45.2-.13 3.21-2.18 4.51-3.06.27.04.55.07.82.07 5.52 0 10-3.84 10-8.55C22 5.84 17.52 2 12 2z"/></svg>
-      <span>LINEで無料相談する</span>
+      <span class="lbl">LINEで無料相談する<small>初回60分無料・自己分析シート付き</small></span>
     </a>
   </div>
 
@@ -1831,6 +1870,7 @@
       <li><a href="#faq" data-target=".faq" ><span class="nm">08</span><span class="nv"><span class="ja">よくある質問</span></span></a></li>
       <li><a href="#cta" data-target=".cta-line" ><span class="nm">09</span><span class="nv"><span class="ja">LINE相談</span></span></a></li>
     </ul>
+    <a class="rail-sub-link" href="/shinagawa/">品川区・大井町の結婚相談所ページ →</a>
   </aside>
 
 </div>
