@@ -1236,6 +1236,12 @@
     .problem-card .num{min-width:24px}
     .foryou-card{gap:14px}
   }
+  /* 代表の吹き出し（写真・名前から話している形） */
+  .counselor-speech{position:relative;margin:30px 22px 0;background:var(--white);border:1.5px solid var(--accent-soft);border-radius:20px;padding:26px 24px 28px}
+  .counselor-speech::before{content:"";position:absolute;top:-11px;left:56px;width:20px;height:20px;background:var(--white);border-left:1.5px solid var(--accent-soft);border-top:1.5px solid var(--accent-soft);border-radius:4px 0 0 0;transform:rotate(45deg)}
+  .counselor-speech .counselor-quote{margin:0;text-align:left;font-size:22px;line-height:1.6}
+  .counselor-speech .counselor-body{margin:16px 0 0;font-size:15px;line-height:1.9;text-align:left}
+  .counselor-speech .counselor-body p + p{margin-top:14px}
 </style>
 </head>
 <body>
@@ -1447,12 +1453,14 @@
       <div class="name-jp">西川</div>
     </div>
 
-    <p class="counselor-quote reveal">アプリ婚活、<span class="accent">5年</span>かかりました。</p>
+    <div class="counselor-speech reveal">
+      <p class="counselor-quote">アプリ婚活、<br><span class="accent">5年</span>かかりました！</p>
 
-    <div class="counselor-body reveal" data-delay="1">
-      <p>マッチングアプリを5年使って、今の妻と結婚しました。</p>
-      <p>相談で多いのは、写真の選び方と相手選びの軸です。無料相談では自己分析シートで一緒に整理します。</p>
-      <p>話だけ聞きに来てもらって大丈夫です。</p>
+      <div class="counselor-body">
+        <p>マッチングアプリを5年使って、<br>今の妻と結婚しました！</p>
+        <p>相談で多いのは、<br>写真の選び方と相手選びの軸です。<br>無料相談では、自己分析シートで<br>一緒に整理します！</p>
+        <p>話だけ聞きに来てもらっても、<br>大丈夫です！</p>
+      </div>
     </div>
 
     <div class="profile-table reveal">
