@@ -1228,8 +1228,6 @@
   .item-thumb img{display:block;width:100%;height:100%;object-fit:cover}
   .problem-card>div:not(.num):not(.item-thumb),.foryou-card>div:not(.item-thumb){flex:1;min-width:0}
   .step>div:not(.badge):not(.item-thumb){flex:1;min-width:0}
-  .review-card .item-thumb{margin-bottom:14px}
-  .review-card .item-thumb img{object-position:center 68%}
   @media (max-width:480px){
     .item-thumb{width:80px;height:80px}
     .problem-card{gap:12px}
@@ -1264,8 +1262,6 @@
   .review-carousel{margin-top:26px}
   .review-cards{align-items:flex-start;overflow-y:hidden;padding-bottom:8px;scroll-padding:0;overscroll-behavior-x:contain}
   .review-card{scroll-snap-stop:always}
-  .review-card .item-thumb{width:100%;height:96px;margin-bottom:14px}
-  .review-card .item-thumb img{object-position:center 68%}
   .review-nav{align-items:center;margin-top:2px}
   .review-dots{display:flex;align-items:center;gap:2px}
   .review-dots button{width:28px;height:48px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0}
@@ -1357,6 +1353,31 @@
   .menu-sub-links a{min-height:48px;min-width:44px;justify-content:center}
   .answer-note a{display:inline-flex;align-items:center;min-height:44px}
   .reviews-meta{margin-top:6px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+  /* 2026-12-19 carousel stability: fixed height, no vertical layout shift */
+  .review-cards{align-items:stretch}
+  .review-cards.is-programmatic{scroll-snap-type:none}
+  .review-card figcaption{margin-top:auto}
+  /* 2026-12-19 reviews: collapsed cards stay low and equal-height; long
+     text fades out toward the bottom and expands with 続き. */
+  .review-card{--review-lines:4}
+  @media (min-width:720px){.review-card{--review-lines:3}}
+  .review-text{position:relative;flex:1 1 auto;margin-bottom:16px}
+  .review-card blockquote{margin:14px 0 0;line-height:1.9;max-height:calc(13.5px * 1.9 * var(--review-lines));overflow:hidden}
+  .review-card.is-truncated:not(.is-expanded) blockquote{
+    -webkit-mask-image:linear-gradient(to bottom,#000 52%,rgba(0,0,0,.55) 78%,transparent 99%);
+            mask-image:linear-gradient(to bottom,#000 52%,rgba(0,0,0,.55) 78%,transparent 99%);
+  }
+  .review-card.is-expanded blockquote{max-height:none;overflow:visible}
+  .review-toggle{
+    position:absolute;right:0;bottom:-14px;min-height:44px;min-width:64px;
+    padding:16px 4px 4px;border:none;border-radius:0;
+    background:none;color:var(--md-primary);
+    font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+    text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;
+  }
+  .review-toggle[hidden]{display:none}
+  .review-card.is-expanded .review-text{display:flex;flex-direction:column}
+  .review-card.is-expanded .review-toggle{position:static;align-self:flex-end;margin-top:10px;box-shadow:none}
 </style>
 </head>
 <body>
@@ -1602,34 +1623,29 @@
     </div>
     <div class="review-carousel">
     <div class="review-cards" id="reviewCards" tabindex="0" aria-label="クチコミ一覧（横スクロール）">
-      <figure class="review-card reveal">
-        <figure class="item-thumb"><img src="assets/flat/review-01-41496220.svg" alt="" aria-hidden="true" width="360" height="618" loading="lazy" decoding="async"></figure>
+      <figure class="review-card">
         <div class="stars" aria-label="星5つ">★★★★★</div>
-        <blockquote>代表は男性で、私と同世代で若めのカウンセラーでした。ボディメイク相談もできて婚活相談もできるので、一石二鳥で嬉しい。私にはない視点からのアドバイスが具体的で実践しやすいと思いました。</blockquote>
+        <div class="review-text"><blockquote>代表は男性で、私と同世代で若めのカウンセラーでした。ボディメイク相談もできて婚活相談もできるので、一石二鳥で嬉しい。私にはない視点からのアドバイスが具体的で実践しやすいと思いました。</blockquote><button type="button" class="review-toggle" aria-expanded="false" hidden>続き</button></div>
         <figcaption><span class="rname">K.K.さん</span><span class="rmeta">5ヵ月前</span></figcaption>
       </figure>
-      <figure class="review-card reveal">
-        <figure class="item-thumb"><img src="assets/flat/review-02-98eed19a.svg" alt="" aria-hidden="true" width="360" height="618" loading="lazy" decoding="async"></figure>
+      <figure class="review-card">
         <div class="stars" aria-label="星5つ">★★★★★</div>
-        <blockquote>無料相談しました。実際に相談所の利用画面を見させてもらえたのが良かったです！年も近いので、話しやすかったです！</blockquote>
+        <div class="review-text"><blockquote>無料相談しました。実際に相談所の利用画面を見させてもらえたのが良かったです！年も近いので、話しやすかったです！</blockquote><button type="button" class="review-toggle" aria-expanded="false" hidden>続き</button></div>
         <figcaption><span class="rname">K.U.さん</span><span class="rmeta">6ヵ月前</span></figcaption>
       </figure>
-      <figure class="review-card reveal">
-        <figure class="item-thumb"><img src="assets/flat/review-03-8dfe58ee.svg" alt="" aria-hidden="true" width="360" height="618" loading="lazy" decoding="async"></figure>
+      <figure class="review-card">
         <div class="stars" aria-label="星5つ">★★★★★</div>
-        <blockquote>30代に入り結婚を意識するようになったものの、仕事や趣味を優先してきたこともあり、なかなか婚活に踏み出せずにいました。無料相談では、自分の考えや理想の結婚生活について丁寧に話を聞いていただき、漠然としていた将来像が少し整理できた気がします。代表の方とは趣味や旅行の話でも共通点があり、とても話しやすかったです。無理に入会を勧められることもなく、自分に合った婚活の進め方を一緒に考えていただけたので、婚活に対する不安がかなり軽くなりました。</blockquote>
+        <div class="review-text"><blockquote>30代に入り結婚を意識するようになったものの、仕事や趣味を優先してきたこともあり、なかなか婚活に踏み出せずにいました。無料相談では、自分の考えや理想の結婚生活について丁寧に話を聞いていただき、漠然としていた将来像が少し整理できた気がします。代表の方とは趣味や旅行の話でも共通点があり、とても話しやすかったです。無理に入会を勧められることもなく、自分に合った婚活の進め方を一緒に考えていただけたので、婚活に対する不安がかなり軽くなりました。</blockquote><button type="button" class="review-toggle" aria-expanded="false" hidden>続き</button></div>
         <figcaption><span class="rname">K.K.さん</span><span class="rmeta">6ヵ月前</span></figcaption>
       </figure>
-      <figure class="review-card reveal">
-        <figure class="item-thumb"><img src="assets/flat/review-04-eab40ab9.svg" alt="" aria-hidden="true" width="360" height="409" loading="lazy" decoding="async"></figure>
+      <figure class="review-card">
         <div class="stars" aria-label="星5つ">★★★★★</div>
-        <blockquote>体形にコンプレックスがあり、婚活を始めるべきか迷っていました。相談では婚活の進め方だけでなく、ボディメイクについても経験を交えながらアドバイスしていただけたのが印象的でした！無理に活動を勧めるのではなく、自分のペースに合わせて一緒に考えてくださったので安心感がありました。婚活も体づくりも頑張ろうと思える時間でした！</blockquote>
+        <div class="review-text"><blockquote>体形にコンプレックスがあり、婚活を始めるべきか迷っていました。相談では婚活の進め方だけでなく、ボディメイクについても経験を交えながらアドバイスしていただけたのが印象的でした！無理に活動を勧めるのではなく、自分のペースに合わせて一緒に考えてくださったので安心感がありました。婚活も体づくりも頑張ろうと思える時間でした！</blockquote><button type="button" class="review-toggle" aria-expanded="false" hidden>続き</button></div>
         <figcaption><span class="rname">T.G.さん</span><span class="rmeta">6ヵ月前</span></figcaption>
       </figure>
-      <figure class="review-card reveal">
-        <figure class="item-thumb"><img src="assets/flat/review-05-de4736fe.svg" alt="" aria-hidden="true" width="360" height="409" loading="lazy" decoding="async"></figure>
+      <figure class="review-card">
         <div class="stars" aria-label="星5つ">★★★★★</div>
-        <blockquote>IT企業でSEをしていますが、仕事中心の生活でなかなか出会いがなく、無料相談を受けました。代表の方もIT業界での経験があるため、仕事の状況や考え方をすぐ理解してもらえたのが良かったです。婚活についても感覚論ではなく分かりやすく整理して説明していただき、自分に合った進め方が見えてきました。気軽に相談できる雰囲気で、とても有意義な時間でした。</blockquote>
+        <div class="review-text"><blockquote>IT企業でSEをしていますが、仕事中心の生活でなかなか出会いがなく、無料相談を受けました。代表の方もIT業界での経験があるため、仕事の状況や考え方をすぐ理解してもらえたのが良かったです。婚活についても感覚論ではなく分かりやすく整理して説明していただき、自分に合った進め方が見えてきました。気軽に相談できる雰囲気で、とても有意義な時間でした。</blockquote><button type="button" class="review-toggle" aria-expanded="false" hidden>続き</button></div>
         <figcaption><span class="rname">R.さん</span><span class="rmeta">6ヵ月前</span></figcaption>
       </figure>
     </div>
@@ -2296,9 +2312,11 @@
     window.addEventListener('resize', () => { measure(); setActive(); });
   })();
 
-  // Review carousel: move to each card's exact snap position. The
-  // container height follows the scroll position between adjacent cards,
-  // so short reviews leave no blank area and the nav does not jump late.
+  // Review carousel: fixed-height cards (CSS stretch), so horizontal
+  // movement never changes the vertical layout. Swipe uses native
+  // scroll-snap; buttons/dots animate with rAF while snap is temporarily
+  // disabled, so mandatory snap / snap-stop cannot halt the move midway
+  // or pull it back. The animation always lands exactly on a snap point.
   (function(){
     const cardsEl=document.getElementById('reviewCards');
     const dotsEl=document.getElementById('reviewDots');
@@ -2306,21 +2324,62 @@
     const nextEl=document.getElementById('reviewNext');
     if(!cardsEl||!dotsEl||!prevEl||!nextEl)return;
     const cards=[...cardsEl.querySelectorAll('.review-card')];
+    const toggles=cards.map(card=>card.querySelector('.review-toggle'));
     const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let expandedCard=null;
+    let expandedScrollLeft=0;
+    let pointerStartX=null;
+    const setExpanded=(card,on)=>{
+      card.classList.toggle('is-expanded',on);
+      const toggle=card.querySelector('.review-toggle');
+      if(toggle){
+        toggle.setAttribute('aria-expanded',on?'true':'false');
+        toggle.textContent=on?'閉じる':'続き';
+        if(on)toggle.hidden=false;
+      }
+      if(on){expandedCard=card;expandedScrollLeft=cardsEl.scrollLeft;}
+      else if(expandedCard===card)expandedCard=null;
+    };
+    const collapseAll=()=>{
+      if(!expandedCard)return;
+      setExpanded(expandedCard,false);
+      updateTruncation();
+    };
+    const updateTruncation=()=>{
+      cards.forEach(card=>{
+        if(card.classList.contains('is-expanded'))return;
+        const quote=card.querySelector('blockquote');
+        const toggle=card.querySelector('.review-toggle');
+        const truncated=quote.scrollHeight>quote.clientHeight+2;
+        card.classList.toggle('is-truncated',truncated);
+        if(toggle)toggle.hidden=!truncated;
+      });
+    };
+    toggles.forEach((toggle,i)=>{
+      if(!toggle)return;
+      toggle.addEventListener('click',()=>{
+        const card=cards[i];
+        const keep=cardsEl.scrollLeft;
+        if(card.classList.contains('is-expanded')){
+          setExpanded(card,false);
+          updateTruncation();
+        }else{
+          collapseAll();
+          setExpanded(card,true);
+        }
+        cardsEl.scrollLeft=keep;
+      });
+    });
     let targets=[];
-    let heights=[];
     let activeIndex=0;
     let desiredIndex=null;
+    let animId=null;
     let ticking=false;
     let lastWidth=cardsEl.clientWidth;
 
     const measure=()=>{
-      const style=getComputedStyle(cardsEl);
-      const paddingLeft=parseFloat(style.paddingLeft)||0;
-      const paddingY=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
-      const containerLeft=cardsEl.getBoundingClientRect().left;
-      targets=cards.map(card=>Math.max(0,card.getBoundingClientRect().left-containerLeft+cardsEl.scrollLeft-paddingLeft));
-      heights=cards.map(card=>card.getBoundingClientRect().height+paddingY);
+      const paddingLeft=parseFloat(getComputedStyle(cardsEl).paddingLeft)||0;
+      targets=cards.map(card=>Math.max(0,card.offsetLeft-cardsEl.offsetLeft-paddingLeft));
     };
     const nearestIndex=()=>{
       let nearest=0,best=Infinity;
@@ -2330,33 +2389,48 @@
       });
       return nearest;
     };
-    const heightAt=(x)=>{
-      if(x<=targets[0])return heights[0];
-      const last=targets.length-1;
-      if(x>=targets[last])return heights[last];
-      let i=0;
-      while(i<last-1&&x>targets[i+1])i++;
-      const span=targets[i+1]-targets[i];
-      const ratio=span>0?(x-targets[i])/span:0;
-      return heights[i]+(heights[i+1]-heights[i])*ratio;
+    const setDots=(index)=>{
+      activeIndex=index;
+      dots.forEach((b,i)=>b.setAttribute('aria-current',i===index?'true':'false'));
     };
-    const update=()=>{
-      if(desiredIndex!==null&&Math.abs(cardsEl.scrollLeft-targets[desiredIndex])<1)desiredIndex=null;
-      activeIndex=desiredIndex!==null?desiredIndex:nearestIndex();
-      dots.forEach((b,i)=>b.setAttribute('aria-current',i===activeIndex?'true':'false'));
-      cardsEl.style.height=heightAt(cardsEl.scrollLeft)+'px';
-      ticking=false;
-    };
-    const requestUpdate=()=>{
-      if(!ticking){ticking=true;requestAnimationFrame(update);}
+    const cancelAnim=()=>{
+      if(animId!==null){cancelAnimationFrame(animId);animId=null;}
+      cardsEl.classList.remove('is-programmatic');
+      desiredIndex=null;
     };
     const goTo=(index)=>{
+      collapseAll();
       const nextIndex=Math.max(0,Math.min(cards.length-1,index));
+      measure();
+      const from=cardsEl.scrollLeft;
+      const to=targets[nextIndex];
+      cancelAnim();
       desiredIndex=nextIndex;
-      activeIndex=nextIndex;
-      dots.forEach((b,i)=>b.setAttribute('aria-current',i===activeIndex?'true':'false'));
-      cardsEl.scrollTo({left:targets[nextIndex],behavior:reducedMotion.matches?'auto':'smooth'});
-      requestUpdate();
+      setDots(nextIndex);
+      if(reducedMotion.matches||Math.abs(to-from)<1){
+        cardsEl.scrollLeft=to;
+        desiredIndex=null;
+        return;
+      }
+      cardsEl.classList.add('is-programmatic');
+      const duration=Math.min(460,Math.max(280,Math.abs(to-from)*0.45));
+      let startTime=null;
+      const step=(now)=>{
+        if(startTime===null)startTime=now;
+        const t=Math.min(1,(now-startTime)/duration);
+        const eased=1-Math.pow(1-t,3);
+        cardsEl.scrollLeft=from+(to-from)*eased;
+        if(t<1){
+          animId=requestAnimationFrame(step);
+        }else{
+          animId=null;
+          cardsEl.scrollLeft=to;
+          cardsEl.classList.remove('is-programmatic');
+          desiredIndex=null;
+          setDots(nextIndex);
+        }
+      };
+      animId=requestAnimationFrame(step);
     };
     const dots=cards.map((card,i)=>{
       const b=document.createElement('button');
@@ -2366,29 +2440,49 @@
       dotsEl.appendChild(b);
       return b;
     });
-    prevEl.addEventListener('click',()=>goTo((desiredIndex!==null?desiredIndex:nearestIndex())-1));
-    nextEl.addEventListener('click',()=>goTo((desiredIndex!==null?desiredIndex:nearestIndex())+1));
-    cardsEl.addEventListener('scroll',requestUpdate,{passive:true});
-    cardsEl.addEventListener('scrollend',()=>{desiredIndex=null;requestUpdate();});
-    ['pointerdown','touchstart','wheel'].forEach(type=>cardsEl.addEventListener(type,()=>{desiredIndex=null;},{passive:true}));
+    const baseIndex=()=>desiredIndex!==null?desiredIndex:nearestIndex();
+    prevEl.addEventListener('click',()=>goTo(baseIndex()-1));
+    nextEl.addEventListener('click',()=>goTo(baseIndex()+1));
+    cardsEl.addEventListener('scroll',()=>{
+      if(expandedCard&&Math.abs(cardsEl.scrollLeft-expandedScrollLeft)>8)collapseAll();
+      if(desiredIndex!==null||ticking)return;
+      ticking=true;
+      requestAnimationFrame(()=>{ticking=false;setDots(nearestIndex());});
+    },{passive:true});
+    // A real swipe/wheel takes over immediately from any button animation,
+    // and collapses an expanded review before the move so the height is
+    // already stable while swiping. Taps on 続き/閉じる are excluded.
+    cardsEl.addEventListener('pointerdown',e=>{
+      if(e.target.closest('.review-toggle'))return;
+      pointerStartX=e.clientX;
+      if(animId!==null){cancelAnim();setDots(nearestIndex());}
+    },{passive:true});
+    cardsEl.addEventListener('pointermove',e=>{
+      if(pointerStartX===null||!expandedCard)return;
+      if(Math.abs(e.clientX-pointerStartX)>8){collapseAll();pointerStartX=null;}
+    },{passive:true});
+    ['pointerup','pointercancel'].forEach(type=>
+      cardsEl.addEventListener(type,()=>{pointerStartX=null;},{passive:true}));
+    cardsEl.addEventListener('wheel',()=>{
+      collapseAll();
+      if(animId!==null){cancelAnim();setDots(nearestIndex());}
+    },{passive:true});
     window.addEventListener('resize',()=>{
       const width=cardsEl.clientWidth;
-      const keepIndex=desiredIndex!==null?desiredIndex:nearestIndex();
+      if(width===lastWidth)return;
+      lastWidth=width;
+      const keepIndex=baseIndex();
+      cancelAnim();
+      updateTruncation();
       measure();
-      if(width!==lastWidth){
-        lastWidth=width;
-        desiredIndex=null;
-        cardsEl.scrollTo({left:targets[keepIndex],behavior:'auto'});
-      }
-      requestUpdate();
+      cardsEl.scrollLeft=targets[keepIndex];
+      if(expandedCard)expandedScrollLeft=cardsEl.scrollLeft;
+      setDots(keepIndex);
     });
-    window.addEventListener('load',()=>{measure();requestUpdate();});
-    if('ResizeObserver' in window){
-      const ro=new ResizeObserver(()=>{measure();requestUpdate();});
-      cards.forEach(card=>ro.observe(card));
-    }
+    window.addEventListener('load',()=>{updateTruncation();measure();});
+    updateTruncation();
     measure();
-    requestAnimationFrame(update);
+    setDots(0);
   })();
 
   // Sticky LINE bar: hide whenever an in-page LINE CTA, the review nav,
