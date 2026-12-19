@@ -225,6 +225,7 @@
   .footer-brand small{display:block;font-size:12px;font-weight:400}
   footer p{color:var(--footer-text)}
   .legal-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px}
+  .breadcrumb ol{display:flex;align-items:center;flex-wrap:wrap}.breadcrumb li{display:inline-flex;align-items:center}.breadcrumb a,footer .footer-inner>p a{display:inline-flex;align-items:center;min-height:44px}.breadcrumb a{min-width:44px;justify-content:center}
   .legal-links a{display:inline-flex;align-items:center;min-height:48px}
   @media (max-width:560px){
     .station-list li{grid-template-columns:1fr;gap:2px}
@@ -247,7 +248,7 @@
   .sticky-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#047A33;color:#fff;text-decoration:none;border-radius:var(--md-shape-full);padding:12px 20px;font-weight:700;min-height:52px}
   .sticky-btn svg{width:20px;height:20px;flex:none}
   .sticky-btn .lbl{display:flex;flex-direction:column;line-height:1.25;text-align:left}
-  .sticky-btn .lbl small{font-size:10.5px;font-weight:500;opacity:.92}
+  .sticky-btn .lbl small{font-size:12px;font-weight:500;opacity:.92}
   body{padding-bottom:84px}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.sticky-bottom{transition:none}}
 
@@ -400,6 +401,7 @@
         <a href="/privacy.html#privacy">プライバシーポリシー</a>
         <a href="/privacy.html#commerce">特定商取引法に基づく表記</a>
       </nav>
+      <p>IBJ公認加盟番号 45646</p>
       <p>© 2026 EN BLOOM SUN</p>
     </div>
   </footer>
@@ -422,16 +424,48 @@
     const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));nearEnd=seen.size>0;update();});
     document.querySelectorAll('.line-btn,.cta-card,footer').forEach(el=>io.observe(el));
   })();
+  const trackEvent=(eventName,params={})=>{
+    const payload={event:eventName,page_path:location.pathname,...params};
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push(payload);
+    if(typeof window.gtag==='function'){
+      const {event,...gaParams}=payload;
+      window.gtag('event',eventName,gaParams);
+    }
+  };
   document.querySelectorAll('[data-line-cta]').forEach((link)=>{
     link.addEventListener('click', ()=>{
-      const location = link.getAttribute('data-line-cta') || 'unknown';
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'line_cta_click', cta_location: location });
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'line_cta_click', { cta_location: location });
+      trackEvent('line_cta_click',{cta_location:link.getAttribute('data-line-cta')||'unknown',link_url:link.href});
+    });
+  });
+  document.querySelectorAll('a[href]').forEach((link)=>{
+    link.addEventListener('click',()=>{
+      let url;
+      try{url=new URL(link.href,location.href);}catch(_){return;}
+      const linkText=(link.textContent||'').replace(/\s+/g,' ').trim().slice(0,80);
+      if(url.origin===location.origin&&(url.pathname==='/'||url.pathname.startsWith('/#'))){
+        trackEvent('regional_page_click',{link_url:url.href,link_text:linkText,direction:'to_top'});
+      }else if(url.origin!==location.origin&&url.hostname!=='lin.ee'){
+        trackEvent('outbound_click',{link_url:url.href,link_text:linkText,outbound_domain:url.hostname});
       }
     });
   });
+  if('IntersectionObserver' in window){
+    const seenSections=new Set();
+    const sectionObserver=new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(!entry.isIntersecting)return;
+        const section=entry.target;
+        const heading=section.querySelector('h2');
+        const sectionId=section.getAttribute('aria-labelledby')||(heading&&heading.id)||'unknown';
+        if(seenSections.has(sectionId))return;
+        seenSections.add(sectionId);
+        trackEvent('section_view',{section_id:sectionId,section_label:heading?heading.textContent.trim():sectionId});
+        sectionObserver.unobserve(section);
+      });
+    },{threshold:0.15,rootMargin:'-10% 0px -35% 0px'});
+    document.querySelectorAll('main section').forEach((section)=>sectionObserver.observe(section));
+  }
 </script>
 </body>
 </html>
